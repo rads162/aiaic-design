@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AIAIC design prototype</title>
+<style>
+:root{--ink:#1D211C;--ink-2:#4B5548;--line:#D5DDD0;--bg:#FFFFFF;--band:#F3F5F1;--accent:#1E6B45}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#EEF1EC;--ink-2:#B9C2B5;--line:#3A4238;--bg:#151815;--band:#1D211C;--accent:#7CC59A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 system-ui,"Segoe UI","Nirmala UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.marker{background:var(--band);border-bottom:1px solid var(--line);font-size:14px;padding:8px 16px;text-align:center}
+main{max-width:980px;margin:0 auto;padding:48px 16px 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px}
+.lead{color:var(--ink-2);max-width:62ch;margin:0 0 36px}
+ul.dirs{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+ul.dirs a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;height:100%}
+ul.dirs a:hover{border-color:var(--accent)}
+ul.dirs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+ul.dirs div{padding:14px 16px 18px}
+ul.dirs b{display:block;font-size:19px}
+ul.dirs span{display:block;color:var(--ink-2);font-size:15px;margin-top:4px}
+.other{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="marker">Design prototype for review. Not the official AIAIC website.</div>
+<main>
+  <h1>AIAIC website: Phase 2 design directions</h1>
+  <p class="lead">Three possible visual directions for the high-fidelity website of the Artificial Intelligence &amp; AgriTech Innovation Centre. Each board shows the home page hero, one real section and the direction's colours and type. Logos and photographs are placeholders until they are supplied.</p>
+  <ul class="dirs">
+    <li><a href="a-fields.html"><img src="shots/a-fields-desktop.png" alt="Direction A preview: a large narrow headline beside a mosaic of green field plots"><div><b>A. Fields</b><span>Maharashtra from above: farm plots coloured by crop health. Leaf green and turmeric. Anek type for English and Marathi.</span></div></a></li>
+    <li><a href="b-two-scripts.html"><img src="shots/b-two-scripts-desktop.png" alt="Direction B preview: an indigo page with the headline in English and Marathi at almost equal size"><div><b>B. Two scripts</b><span>A public institution that speaks Marathi and English with equal weight. Indigo and haldi. IBM Plex type.</span></div></a></li>
+    <li><a href="c-ghats.html"><img src="shots/c-ghats-desktop.png" alt="Direction C preview: a dark teal page with a serif headline over contour lines"><div><b>C. Ghats</b><span>Contour lines of the Sahyadri and monsoon colours. Ghat teal and sun-break yellow. Tiro Devanagari serif type.</span></div></a></li>
+  </ul>
+  <p class="other">The approved low-fidelity prototype is on its own link: <a href="https://rads162.github.io/aiaic-prototype/">rads162.github.io/aiaic-prototype</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Direction A · Fields · AIAIC concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Latin:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<style>
+/* Direction A, "Fields": the state seen as a mosaic of farm plots, coloured by how green they are (a vegetation-index ramp). */
+:root{
+  --ink:#1D211C; --paper:#FFFFFF; --mist:#EEF3EA; --leaf:#1E6B45; --leaf-2:#2F8A57; --kharif:#A9C64E; --turmeric:#D9A520; --line:#D5DDD0; --ink-2:#4B5548;
+  --ndvi-0:#E9E3C9; --ndvi-1:#D3D59A; --ndvi-2:#A9C64E; --ndvi-3:#6FAE4F; --ndvi-4:#2F8A57; --ndvi-5:#1E6B45;
+  --font:"Anek Latin","Anek Devanagari",system-ui,sans-serif;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;--s9:112px;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--font);font-stretch:100%}
+a{color:inherit} :focus-visible{outline:3px solid var(--turmeric);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.marker{background:var(--ink);color:#fff;font-size:13px;padding:6px 0;text-align:center}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:var(--s5);height:76px}
+.lock{display:flex;align-items:center;gap:var(--s3);text-decoration:none;margin-right:auto}
+.logo-ph{width:44px;height:44px;border:1.5px dashed var(--leaf);border-radius:50%;display:grid;place-items:center;font-size:9px;line-height:1.1;text-align:center;color:var(--leaf)}
+.lock b{display:block;font-size:20px;font-stretch:80%;font-weight:700;letter-spacing:.01em}
+.lock>span:last-child{max-width:330px}.lock span span{font-size:12.5px;color:var(--ink-2);display:block;line-height:1.3}
+nav ul{display:flex;gap:var(--s5);list-style:none;margin:0;padding:0;font-size:15.5px;font-weight:500}
+nav a{text-decoration:none} nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.util{display:flex;gap:var(--s2)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:none;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.btn.ghost{border-color:var(--line)}
+.dig{background:var(--mist);font-size:12.5px}
+.dig ul{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s3);list-style:none;margin:0 auto;padding:var(--s3) 32px}
+.dig li{display:flex;gap:var(--s2);align-items:center;line-height:1.25}
+.dig i{flex:none;width:34px;height:34px;border-radius:50%;background:repeating-linear-gradient(45deg,#dfe6da 0 4px,#f6f8f4 4px 8px);border:1px dashed #9aa894}
+.dig b{display:block;font-weight:600}.dig span{color:var(--ink-2)}
+.hero{position:relative;overflow:hidden;min-height:640px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.hero .copy{padding:var(--s8) var(--s6) var(--s7) max(32px,calc((100vw - 1280px)/2 + 32px));position:relative;z-index:1;background:var(--paper)}
+.hero h1{font-size:clamp(44px,5.6vw,84px);line-height:.98;font-stretch:75%;font-weight:700;letter-spacing:-.01em;margin:0 0 var(--s5);max-width:12ch}
+.hero .mr{font-size:clamp(22px,2.1vw,30px);font-stretch:85%;font-weight:500;color:var(--leaf);margin:0 0 var(--s5);line-height:1.35}
+.hero p.lead{font-size:19px;max-width:44ch;color:var(--ink-2);margin:0 0 var(--s5)}
+.gov{font-size:14px;border-left:4px solid var(--turmeric);padding:var(--s2) var(--s4);max-width:52ch;margin:0 0 var(--s6);background:#FBF6E6}
+.cta{display:flex;gap:var(--s3);flex-wrap:wrap}
+.fields{position:relative}
+.fields svg{position:absolute;inset:0;width:100%;height:100%}
+.fields .key{position:absolute;right:24px;bottom:20px;background:rgba(255,255,255,.92);padding:8px 12px;border-radius:8px;font-size:12px;display:flex;gap:8px;align-items:center}
+.fields .key i{display:inline-block;width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ndvi-0),var(--ndvi-2),var(--ndvi-5))}
+section.live{padding:var(--s8) 0}
+.live h2{font-size:44px;font-stretch:80%;font-weight:700;line-height:1.05;margin:0 0 var(--s3)}
+.live .sub{color:var(--ink-2);max-width:60ch;margin:0 0 var(--s6)}
+.plots{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.15fr;gap:6px;background:var(--line);border:6px solid var(--line);border-radius:14px;overflow:hidden}
+.plot{background:var(--paper);padding:var(--s5);min-height:240px;display:flex;flex-direction:column;gap:var(--s3);text-decoration:none}
+.plot.op{background:linear-gradient(180deg,#EDF5E8,#fff 60%)}
+.plot h3{font-size:26px;font-stretch:85%;font-weight:700;margin:0;line-height:1.1}
+.plot p{margin:0;color:var(--ink-2);font-size:15.5px}
+.plot .go{margin-top:auto;font-weight:600;font-size:15px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;padding:5px 12px 5px 8px;border-radius:999px;width:fit-content}
+.status svg{width:16px;height:16px}
+.s-op{background:var(--leaf);color:#fff}
+.s-ui{background:#FBF0CF;color:#6A4D00;box-shadow:inset 0 0 0 1.5px var(--turmeric)}
+.s-pl{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink-2)}
+.s-tbc{background:#fff;color:var(--ink-2);box-shadow:inset 0 0 0 1.5px dashed}
+.spec{background:var(--mist);padding:var(--s8) 0}
+.spec h2{font-size:28px;font-stretch:85%;margin:0 0 var(--s5)}
+.spec-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:var(--s7)}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.sw div{border-radius:10px;padding:var(--s3);height:92px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12.5px;line-height:1.3}
+.ramp{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:var(--s3)}.ramp i{flex:1}
+.type .d{font-size:54px;font-stretch:75%;font-weight:700;line-height:1}
+.type .dm{font-size:40px;font-stretch:80%;font-weight:700;line-height:1.25;margin-top:6px}
+.type p{margin:var(--s3) 0 0;font-size:16px;max-width:42ch}
+.badges{display:flex;flex-direction:column;gap:var(--s3)}
+.note{font-size:13px;color:var(--ink-2);margin-top:var(--s5)}
+@media (max-width:900px){
+  nav,.util .hide{display:none}
+  .dig ul{display:flex;overflow-x:auto}.dig li{flex:0 0 190px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero .copy{padding:var(--s6) 20px var(--s6)}
+  .fields{height:220px;order:-1}
+  .plots{grid-template-columns:1fr 1fr}
+  .spec-grid{grid-template-columns:1fr}
+  .wrap{padding:0 20px}
+}
+@media (max-width:560px){.plots{grid-template-columns:1fr}.lock span span{display:none}}
+.menu{display:none}@media (max-width:900px){.menu{display:inline-flex}}
+</style>
+</head>
+<body>
+<div class="marker">Design prototype · Direction A "Fields" · not the official website</div>
+<header>
+  <div class="wrap bar">
+    <a class="lock" href="#"><span class="logo-ph">Logo<br>CR-08</span><span><b>AIAIC</b><span>Artificial Intelligence &amp; AgriTech Innovation Centre<br>Department of Agriculture, Government of Maharashtra</span></span></a>
+    <nav aria-label="Main"><ul><li><a href="#">About</a></li><li><a href="#">Policy</a></li><li><a href="#">Innovation</a></li><li><a href="#">Platforms</a></li><li><a href="#">Ecosystem</a></li><li><a href="#">AI4Agri</a></li><li><a href="#">Resources</a></li></ul></nav>
+    <div class="util"><a class="btn ghost hide" href="#">Search</a><a class="btn ghost" href="#" lang="mr">मराठी</a><a class="btn menu" href="#">Menu</a><a class="btn solid hide" href="#">Opportunities</a></div>
+  </div>
+</header>
+<div class="dig"><ul class="wrap" aria-label="Hon'ble dignitaries"><li><i></i><span><b>Shri. Jishnu Dev Varma</b><span>Hon'ble Governor</span></span></li><li><i></i><span><b>Shri. Devendra Fadnavis</b><span>Hon'ble Chief Minister</span></span></li><li><i></i><span><b>Shri. Eknath Shinde</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Smt. Sunetra Ajitdada Pawar</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Shri. Dattatray Bharane</b><span>Hon'ble Minister, Agriculture</span></span></li><li><i></i><span><b>Shri. Bharatsheth Gogawale</b><span>Hon'ble Minister (EGS, Horticulture)</span></span></li><li><i></i><span><b>Adv. Ashish Jaiswal</b><span>Hon'ble MoS, Agriculture</span></span></li></ul></div>
+
+<main>
+<section class="hero">
+  <div class="copy">
+    <h1>Transforming Maharashtra’s agriculture with AI and emerging technologies.</h1>
+    <p class="mr" lang="mr">एआय व उदयोन्मुख तंत्रज्ञानाद्वारे महाराष्ट्राच्या शेतीचे परिवर्तन.</p>
+    <p class="lead">The Department of Agriculture’s dedicated centre for bringing AI and emerging technologies to the whole agricultural value chain, from field to market.</p>
+    <p class="gov">Proposals are assessed by AIAIC, evaluated by the State-Level Technical Committee (SLTC) and sanctioned by the State-Level Steering Committee (SLSC).</p>
+    <div class="cta"><a class="btn solid" href="#">Explore opportunities</a><a class="btn" href="#">What AIAIC does</a></div>
+  </div>
+  <div class="fields" aria-hidden="true"><svg id="mosaic" preserveAspectRatio="xMidYMid slice"></svg><div class="key"><i></i>Decorative pattern, not real data</div></div>
+</section>
+
+<section class="live"><div class="wrap">
+  <h2>What’s live, and what’s coming</h2>
+  <p class="sub">Four shared platforms under the MahaAgri-AI Policy. Each shows its real status.</p>
+  <div class="plots">
+    <a class="plot op" href="#"><span class="status s-op"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Operational</span><h3>MahaAgX</h3><p>Agriculture Data Exchange and Sandbox (ADeX under the MahaAgri-AI Policy)</p><span class="go">About MahaAgX</span></a>
+    <a class="plot op" href="#"><span class="status s-op"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Operational</span><h3>MahaVISTAAR</h3><p>AI-powered farmer advisory</p><span class="go">About MahaVISTAAR</span></a>
+    <a class="plot" href="#"><span class="status s-ui"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>Under implementation</span><h3>Remote Sensing &amp; Geospatial Intelligence Engine</h3><p>Shared geospatial intelligence for departments</p><span class="go">About the engine</span></a>
+    <a class="plot" href="#"><span class="status s-ui"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>Under implementation</span><h3>Agri-Food Traceability &amp; Quality Certification Platform</h3><p>Farm-to-fork traceability</p><span class="go">About the platform</span></a>
+  </div>
+</div></section>
+
+<section class="spec"><div class="wrap">
+  <h2>Direction A: foundations</h2>
+  <div class="spec-grid">
+    <div>
+      <div class="sw">
+        <div style="background:var(--leaf);color:#fff">Leaf #1E6B45<br>actions, operational</div>
+        <div style="background:var(--ink);color:#fff">Soil ink #1D211C<br>text</div>
+        <div style="background:var(--turmeric)">Turmeric #D9A520<br>in progress, focus</div>
+        <div style="background:var(--kharif)">Kharif #A9C64E<br>highlights</div>
+        <div style="background:var(--mist);box-shadow:inset 0 0 0 1px var(--line)">Mist #EEF3EA<br>quiet bands</div>
+        <div style="background:#fff;box-shadow:inset 0 0 0 1px var(--line)">Paper #FFFFFF<br>page</div>
+      </div>
+      <div class="ramp" title="Vegetation-index ramp"><i style="background:var(--ndvi-0)"></i><i style="background:var(--ndvi-1)"></i><i style="background:var(--ndvi-2)"></i><i style="background:var(--ndvi-3)"></i><i style="background:var(--ndvi-4)"></i><i style="background:var(--ndvi-5)"></i></div>
+      <p class="note">The ramp borrows from how satellite maps show crop health (bare soil to dense green). It is used for decoration and, later, for real map data from the Remote Sensing engine.</p>
+    </div>
+    <div class="type">
+      <div class="d">Anek Latin</div>
+      <div class="dm" lang="mr">अनेक देवनागरी</div>
+      <p>One family, designed in India, with matching Latin and Devanagari. Headlines use its narrow width; body text uses the normal width. Marathi and English sit together without a mismatch in size or weight.</p>
+    </div>
+    <div class="badges">
+      <span class="status s-op"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Operational</span>
+      <span class="status s-ui"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>Under implementation</span>
+      <span class="status s-pl"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Planned</span>
+      <span class="status s-pl" style="box-shadow:inset 0 0 0 1.5px var(--ink-2);border:1.5px dashed var(--ink-2)"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/></svg>Proposed</span>
+      <span class="status s-pl"><svg viewBox="0 0 16 16"><text x="4" y="13" font-size="13" font-weight="700" fill="currentColor">?</text></svg>Status to be confirmed</span>
+      <p class="note">Status always shows an icon and a word, never colour alone (D-079 carried over).</p>
+    </div>
+  </div>
+</div></section>
+</main>
+<script>
+// Decorative field mosaic: a jittered grid of four-sided plots, coloured from the vegetation-index ramp. Seeded so it is the same on every load.
+(function(){
+  const svg=document.getElementById('mosaic'); const W=720,H=640,C=9,R=10; svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const cols=['--ndvi-0','--ndvi-1','--ndvi-2','--ndvi-3','--ndvi-4','--ndvi-5'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+  const P=[];for(let r=0;r<=R;r++){P[r]=[];for(let c=0;c<=C;c++){const edge=r===0||c===0||r===R||c===C;P[r][c]=[c*W/C+(edge?0:(rnd()-.5)*W/C*.55)+r*6,r*H/R+(edge?0:(rnd()-.5)*H/R*.5)]}}
+  let out='';
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+    const q=[P[r][c],P[r][c+1],P[r+1][c+1],P[r+1][c]]; const split=rnd()<.35;
+    const g=Math.min(5,Math.max(0,Math.round(1.2+ (c/C)*3.2 + (rnd()-.5)*2.6)));
+    if(split){const a=[(q[0][0]+q[1][0])/2,(q[0][1]+q[1][1])/2],b=[(q[3][0]+q[2][0])/2,(q[3][1]+q[2][1])/2];
+      out+=`<polygon points="${[q[0],a,b,q[3]].join(' ')}" fill="${cols[g]}"/><polygon points="${[a,q[1],q[2],b].join(' ')}" fill="${cols[Math.min(5,g+ (rnd()<.5?1:-1)<0?0:g+(rnd()<.5?1:0))]}"/>`;}
+    else out+=`<polygon points="${q.join(' ')}" fill="${cols[g]}"/>`;
+  }
+  svg.innerHTML=`<g stroke="#fff" stroke-width="3" stroke-linejoin="round">${out}</g>`;
+})();
+</script>
+</body>
+</html>

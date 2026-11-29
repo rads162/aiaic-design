@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Direction C · Ghats · AIAIC concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Direction C, "Ghats": contour lines of the Sahyadri and the monsoon sky. Calm, scientific, a little literary. */
+:root{
+  --deep:#0F3A3F; --deep-2:#16505A; --rain:#5FA9A0; --cloud:#DDE8E5; --sun:#F2C14E; --ink:#132A2D; --ink-2:#4A6164; --paper:#FFFFFF; --rule:#CFDDDA;
+  --serif:"Tiro Devanagari Marathi",Georgia,serif; --sans:"Mukta",system-ui,sans-serif;
+  --s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:88px;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--sans)}
+a{color:inherit} :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.marker{background:var(--sun);color:var(--ink);font-size:13px;padding:5px 0;text-align:center;font-weight:500}
+.hero{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.hero svg.c{position:absolute;left:0;right:0;bottom:0;top:180px;width:100%;height:calc(100% - 180px)}
+.bar{position:relative;display:flex;align-items:center;gap:var(--s5);height:80px}
+.lock{display:flex;align-items:center;gap:14px;text-decoration:none;margin-right:auto}
+.logo-ph{width:46px;height:46px;border:1.5px dashed #8FC2BB;border-radius:50%;display:grid;place-items:center;font-size:9px;line-height:1.1;text-align:center;color:#CBE3DF}
+.lock b{display:block;font-family:var(--serif);font-size:22px;font-weight:400;line-height:1}
+.lock small{display:block;font-size:13px;color:#B9D3CF;line-height:1.35;margin-top:3px}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:16.5px}
+nav a{text-decoration:none} nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid currentColor;font:inherit;font-size:16px;font-weight:600;text-decoration:none;background:none}
+.btn.solid{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.util{display:flex;gap:var(--s2)}
+.dig{position:relative;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);font-size:13px;color:#DCEBE8}
+.dig ul{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s4);list-style:none;margin:0 auto;padding:10px 32px}
+.dig li{display:flex;gap:10px;align-items:center;line-height:1.25}
+.dig i{flex:none;width:34px;height:34px;border-radius:50%;border:1px dashed #8FC2BB;background:rgba(255,255,255,.06)}
+.dig b{display:block;font-weight:600}.dig span{color:#A9C9C4}
+.hero .inner{position:relative;padding:120px 32px 120px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.08;margin:0;max-width:16ch;letter-spacing:-.005em}
+.hero .mr{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.3vw,34px);color:#CDE6E1;margin:var(--s5) 0 0;max-width:30ch;line-height:1.45}
+.hero .lead{max-width:46ch;color:#DCEBE8;margin:var(--s6) 0 var(--s5);font-size:19px}
+.hero .cta{display:flex;gap:var(--s3);flex-wrap:wrap}
+.gov{position:relative;background:var(--deep-2);color:#E7F1EF;font-size:15px}
+.gov p{margin:0 auto;padding:14px 32px}
+.gov p::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sun);margin-right:12px}
+section.live{padding:var(--s8) 0}
+.live h2{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.1;margin:0}
+.live .sub{color:var(--ink-2);max-width:60ch;margin:var(--s3) 0 var(--s7)}
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule)}
+.layer{padding:var(--s5) var(--s5) var(--s6) 0;text-decoration:none;display:flex;flex-direction:column;gap:var(--s3);position:relative}
+.layer + .layer{padding-left:var(--s5);border-left:1px solid var(--rule)}
+.layer h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;margin:0}
+.layer p{margin:0;color:var(--ink-2);font-size:16.5px}
+.layer .go{margin-top:auto;font-weight:600;font-size:16px;color:var(--deep-2)}
+.layer .lv{height:6px;margin:0 0 var(--s3);border-radius:3px;background:var(--cloud)}
+.layer .lv i{display:block;height:100%;border-radius:3px}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.st svg{width:18px;height:18px}
+.spec{background:var(--cloud);padding:var(--s8) 0}
+.spec h2{font-family:var(--serif);font-weight:400;font-size:32px;margin:0 0 var(--s5)}
+.spec-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:var(--s7)}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.sw div{border-radius:8px;padding:var(--s3);height:92px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12.5px;line-height:1.3}
+.type .d{font-family:var(--serif);font-size:48px;line-height:1.1}
+.type .dm{font-family:var(--serif);font-size:42px;line-height:1.4}
+.type p{margin:var(--s3) 0 0;font-size:16px;max-width:42ch}
+.note{font-size:13.5px;color:var(--ink-2);margin-top:var(--s4)}
+@media (prefers-reduced-motion:no-preference){ .draw path{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 3.2s cubic-bezier(.3,.6,.2,1) forwards} @keyframes draw{to{stroke-dashoffset:0}} }
+@media (max-width:900px){
+  nav,.util .hide{display:none}
+  .dig ul{display:flex;overflow-x:auto;padding:10px 20px}.dig li{flex:0 0 190px}
+  .hero .inner{padding:64px 20px 72px}
+  .layers,.spec-grid{grid-template-columns:1fr}.layer + .layer{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  .wrap{padding:0 20px}
+}
+@media (max-width:560px){.lock small{display:none}}
+.menu{display:none}@media (max-width:900px){.menu{display:inline-flex}}
+</style>
+</head>
+<body>
+<div class="marker">Design prototype · Direction C "Ghats" · not the official website</div>
+<div class="hero">
+  <svg class="c draw" id="contours" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="wrap bar">
+    <a class="lock" href="#"><span class="logo-ph">Logo<br>CR-08</span><span><b>AIAIC</b><small>Artificial Intelligence &amp; AgriTech Innovation Centre<br>Department of Agriculture, Government of Maharashtra</small></span></a>
+    <nav aria-label="Main"><ul><li><a href="#">About</a></li><li><a href="#">Policy</a></li><li><a href="#">Innovation</a></li><li><a href="#">Platforms</a></li><li><a href="#">Ecosystem</a></li><li><a href="#">AI4Agri</a></li><li><a href="#">Resources</a></li></ul></nav>
+    <div class="util"><a class="btn hide" href="#">Search</a><a class="btn" href="#" lang="mr">मराठी</a><a class="btn menu" href="#">Menu</a></div>
+  </div>
+  <div class="dig"><ul aria-label="Hon'ble dignitaries"><li><i></i><span><b>Shri. Jishnu Dev Varma</b><span>Hon'ble Governor</span></span></li><li><i></i><span><b>Shri. Devendra Fadnavis</b><span>Hon'ble Chief Minister</span></span></li><li><i></i><span><b>Shri. Eknath Shinde</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Smt. Sunetra Ajitdada Pawar</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Shri. Dattatray Bharane</b><span>Hon'ble Minister, Agriculture</span></span></li><li><i></i><span><b>Shri. Bharatsheth Gogawale</b><span>Hon'ble Minister (EGS, Horticulture)</span></span></li><li><i></i><span><b>Adv. Ashish Jaiswal</b><span>Hon'ble MoS, Agriculture</span></span></li></ul></div>
+  <div class="wrap inner">
+    <h1>Transforming Maharashtra’s agriculture with AI and emerging technologies.</h1>
+    <p class="mr" lang="mr">एआय व उदयोन्मुख तंत्रज्ञानाद्वारे महाराष्ट्राच्या शेतीचे परिवर्तन.</p>
+    <p class="lead">The Department of Agriculture’s dedicated centre for bringing AI and emerging technologies to the whole agricultural value chain, from field to market.</p>
+    <div class="cta"><a class="btn solid" href="#">Explore opportunities</a><a class="btn" href="#">What AIAIC does</a></div>
+  </div>
+</div>
+<div class="gov"><p class="wrap">Proposals are assessed by AIAIC, evaluated by the State-Level Technical Committee (SLTC) and sanctioned by the State-Level Steering Committee (SLSC).</p></div>
+
+<main>
+<section class="live"><div class="wrap">
+  <h2>What’s live, and what’s coming</h2>
+  <p class="sub">Four shared platforms under the MahaAgri-AI Policy, each with its real status.</p>
+  <div class="layers">
+    <a class="layer" href="#"><div class="lv"><i style="width:100%;background:var(--deep-2)"></i></div><span class="st"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="var(--deep-2)"/><path d="M5 9.5l2.6 2.6L13 6.6" fill="none" stroke="#fff" stroke-width="2"/></svg>Operational</span><h3>MahaAgX</h3><p>Agriculture Data Exchange and Sandbox (ADeX under the MahaAgri-AI Policy)</p><span class="go">About MahaAgX</span></a>
+    <a class="layer" href="#"><div class="lv"><i style="width:100%;background:var(--deep-2)"></i></div><span class="st"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="var(--deep-2)"/><path d="M5 9.5l2.6 2.6L13 6.6" fill="none" stroke="#fff" stroke-width="2"/></svg>Operational</span><h3>MahaVISTAAR</h3><p>AI-powered farmer advisory</p><span class="go">About MahaVISTAAR</span></a>
+    <a class="layer" href="#"><div class="lv"><i style="width:60%;background:var(--rain)"></i></div><span class="st"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.2" fill="none" stroke="var(--rain)" stroke-width="1.8"/><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z" fill="var(--rain)"/></svg>Under implementation</span><h3>Remote Sensing &amp; Geospatial Intelligence Engine</h3><p>Shared geospatial intelligence for departments</p><span class="go">About the engine</span></a>
+    <a class="layer" href="#"><div class="lv"><i style="width:60%;background:var(--rain)"></i></div><span class="st"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.2" fill="none" stroke="var(--rain)" stroke-width="1.8"/><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z" fill="var(--rain)"/></svg>Under implementation</span><h3>Agri-Food Traceability &amp; Quality Certification Platform</h3><p>Farm-to-fork traceability</p><span class="go">About the platform</span></a>
+  </div>
+</div></section>
+
+<section class="spec"><div class="wrap">
+  <h2>Direction C: foundations</h2>
+  <div class="spec-grid">
+    <div><div class="sw">
+      <div style="background:var(--deep);color:#fff">Ghat #0F3A3F<br>hero, depth</div>
+      <div style="background:var(--deep-2);color:#fff">Ghat light #16505A<br>links, operational</div>
+      <div style="background:var(--rain)">Rain #5FA9A0<br>in progress</div>
+      <div style="background:var(--sun)">Sun break #F2C14E<br>actions</div>
+      <div style="background:#fff">Cloud #DDE8E5<br>quiet bands</div>
+      <div style="background:var(--ink);color:#fff">Ink #132A2D<br>text</div>
+    </div><p class="note">Colours of the Western Ghats in the monsoon. The sun-break yellow is rare: buttons and the governance marker only.</p></div>
+    <div class="type"><div class="d">Tiro Devanagari</div><div class="dm" lang="mr">तिरो देवनागरी मराठी</div><p>A serif designed for Marathi, with Latin letters that match. It sets headlines; Mukta, a clear sans with Devanagari, sets the body text.</p></div>
+    <div><p class="note" style="margin-top:0">The contour lines draw themselves once when the page opens, then stay still. With reduced motion turned on, they appear without animation. They are decorative and are not a map of real terrain.</p></div>
+  </div>
+</div></section>
+</main>
+<script>
+// Decorative contour lines: a ridge running down the page, like the Sahyadri seen from above. Drawn once.
+(function(){
+  const svg=document.getElementById('contours'), W=1440, H=860, N=26; svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let out='';
+  for(let i=0;i<N;i++){
+    const t=i/(N-1); let d='';
+    for(let x=0;x<=W;x+=24){
+      const ridge=Math.exp(-Math.pow((x-1060-Math.sin(i*.45)*60)/(170+i*7),2));
+      const y=40+i*32 - ridge*(330-i*7) + Math.sin(x/190+i*.6)*14 + Math.sin(x/61+i)*3;
+      d+=(x?'L':'M')+x+' '+y.toFixed(1)+' ';
+    }
+    const o=(0.16+0.30*Math.sin(Math.PI*t)).toFixed(2);
+    out+=`<path d="${d}" fill="none" stroke="#8FD0C5" stroke-opacity="${o}" stroke-width="${i%5===0?1.6:1}" style="animation-delay:${(i*60)}ms"/>`;
+  }
+  svg.innerHTML=out;
+})();
+</script>
+</body>
+</html>

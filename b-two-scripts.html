@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Direction B · Two scripts · AIAIC concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@300;400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Direction B, "Two scripts": a public institution that speaks Marathi and English with equal weight. Indigo (once a Deccan crop and dye) with a turmeric signal colour. */
+:root{
+  --indigo:#1F2B5E; --indigo-2:#34438A; --indigo-wash:#E9ECF6; --haldi:#E3A72F; --ink:#151A2E; --ink-2:#4D546B; --paper:#FFFFFF; --rule:#CDD2E2;
+  --font:"IBM Plex Sans","IBM Plex Sans Devanagari",system-ui,sans-serif;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:80px;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--font)}
+a{color:inherit} :focus-visible{outline:3px solid var(--haldi);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.marker{background:var(--haldi);color:var(--ink);font-size:13px;padding:6px 0;text-align:center;font-weight:500}
+.top{background:var(--indigo);color:#fff}
+.bar{display:flex;align-items:center;gap:var(--s5);height:84px}
+.lock{display:flex;align-items:center;gap:14px;text-decoration:none;margin-right:auto}
+.logo-ph{width:48px;height:48px;border:1.5px dashed #AEB7DC;display:grid;place-items:center;font-size:9px;line-height:1.1;text-align:center;color:#D5DBF2;border-radius:4px}
+.lock b{display:block;font-size:19px;font-weight:600;letter-spacing:.01em}
+.lock small{display:block;font-size:12.5px;color:#C6CCE6;line-height:1.35}
+.util{display:flex;gap:var(--s2)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid currentColor;background:none;font:inherit;font-size:15px;font-weight:600;text-decoration:none;border-radius:3px}
+.btn.solid{background:var(--haldi);border-color:var(--haldi);color:var(--ink)}
+.btn.dark{background:var(--indigo);border-color:var(--indigo);color:#fff}
+nav{border-top:1px solid rgba(255,255,255,.16)}
+nav ul{display:flex;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:14px 20px 14px 0;margin-right:20px;text-decoration:none;font-size:15.5px;font-weight:500}
+nav a span{display:block;font-size:12.5px;color:#AEB7DC;font-weight:400;line-height:1.2}
+nav a:hover{box-shadow:inset 0 -3px 0 var(--haldi)}
+.dig{background:#18224C;color:#E7EAF6;font-size:12.5px}
+.dig ul{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s4);list-style:none;margin:0 auto;padding:12px 32px}
+.dig li{display:flex;gap:10px;align-items:center;line-height:1.25}
+.dig i{flex:none;width:34px;height:40px;background:repeating-linear-gradient(45deg,#2A3567 0 4px,#222C5A 4px 8px);border:1px dashed #5D6AA6}
+.dig b{display:block;font-weight:600}.dig span{color:#AEB7DC}
+.hero{background:var(--indigo);color:#fff;padding:var(--s8) 0 var(--s7)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s7);align-items:end}
+.hero h1{margin:0;font-weight:600;font-size:clamp(40px,4.8vw,70px);line-height:1.04;letter-spacing:-.015em;max-width:15ch}
+.hero .mr{margin:var(--s5) 0 0;font-weight:300;font-size:clamp(34px,3.9vw,58px);line-height:1.3;color:#C9D0F0;max-width:17ch}
+.hero .side p{margin:0 0 var(--s5);color:#DCE0F2;font-size:17px}
+.hero .side .gov{font-size:14px;color:#fff;border-top:3px solid var(--haldi);padding-top:var(--s3)}
+.hero .cta{display:flex;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s5)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);background:var(--indigo-2)}
+.facts div{padding:var(--s5) var(--s5) var(--s5) 0;margin-left:var(--s5);border-left:1px solid rgba(255,255,255,.18);padding-left:var(--s5)}
+.facts div:first-child{border-left:0;margin-left:0;padding-left:0}
+.facts b{display:block;font-size:44px;font-weight:600;line-height:1}
+.facts span{display:block;font-size:14.5px;color:#E3E7F7;margin-top:6px;max-width:24ch}
+.facts small{display:block;font-size:12px;color:#AEB7DC;margin-top:6px}
+section.live{padding:var(--s8) 0}
+.live .head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s7);margin-bottom:var(--s6)}
+.live h2{font-size:40px;font-weight:600;line-height:1.1;margin:0}
+.live h2 span{display:block;font-weight:300;color:var(--indigo-2);font-size:32px;margin-top:6px}
+.live .head p{color:var(--ink-2);margin:0;align-self:end}
+.ledger{border-top:3px solid var(--indigo)}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:var(--s5);padding:var(--s5) 0;border-bottom:1px solid var(--rule);align-items:center;text-decoration:none}
+.row:hover{background:var(--indigo-wash)}
+.row h3{margin:0;font-size:22px;font-weight:600;line-height:1.25}
+.row p{margin:0;color:var(--ink-2)}
+.meter{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.meter i{display:flex;gap:4px}.meter i b{width:34px;height:8px;background:var(--rule)}
+.m3 i b{background:var(--indigo)} .m2 i b:nth-child(-n+2){background:var(--haldi)} .m1 i b:first-child{background:var(--ink-2)}
+.spec{background:var(--indigo-wash);padding:var(--s8) 0}
+.spec h2{font-size:26px;font-weight:600;margin:0 0 var(--s5)}
+.spec-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:var(--s7)}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.sw div{padding:var(--s3);height:92px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12.5px;line-height:1.3}
+.type .d{font-size:46px;font-weight:600;line-height:1.05}
+.type .dm{font-size:42px;font-weight:300;line-height:1.3;color:var(--indigo-2)}
+.type p{margin:var(--s3) 0 0;font-size:16px;max-width:42ch}
+.note{font-size:13px;color:var(--ink-2);margin-top:var(--s4)}
+@media (max-width:900px){
+  nav,.util .hide{display:none}
+  .dig ul{display:flex;overflow-x:auto;padding:12px 20px}.dig li{flex:0 0 190px}
+  .hero{padding-top:var(--s6)} .hero .grid,.live .head,.spec-grid{grid-template-columns:1fr;gap:var(--s5)}
+  .facts{grid-template-columns:1fr 1fr}.facts div{margin-left:0;padding:var(--s4) 0 var(--s4) var(--s4)}.facts div:nth-child(odd){border-left:0;padding-left:0}
+  .row{grid-template-columns:1fr;gap:var(--s2)}
+  .facts b{font-size:34px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:560px){.lock small{display:none}}
+.menu{display:none}@media (max-width:900px){.menu{display:inline-flex}}
+</style>
+</head>
+<body>
+<div class="marker">Design prototype · Direction B "Two scripts" · not the official website</div>
+<div class="top">
+  <div class="wrap bar">
+    <a class="lock" href="#"><span class="logo-ph">Logo<br>CR-08</span><span><b>AIAIC</b><small>Artificial Intelligence &amp; AgriTech Innovation Centre<br>Department of Agriculture, Government of Maharashtra</small></span></a>
+    <div class="util"><a class="btn hide" href="#">Search</a><a class="btn" href="#" lang="mr">मराठी</a><a class="btn menu" href="#">Menu</a><a class="btn solid hide" href="#">Opportunities</a></div>
+  </div>
+  <nav aria-label="Main"><ul class="wrap">
+    <li><a href="#">About<span lang="mr">आमच्याविषयी</span></a></li><li><a href="#">Policy<span lang="mr">धोरण</span></a></li><li><a href="#">Innovation<span lang="mr">नवोपक्रम</span></a></li><li><a href="#">Platforms<span lang="mr">प्लॅटफॉर्म</span></a></li><li><a href="#">Ecosystem<span lang="mr">परिसंस्था</span></a></li><li><a href="#">AI4Agri<span>&nbsp;</span></a></li><li><a href="#">Resources<span lang="mr">संसाधने</span></a></li>
+  </ul></nav>
+</div>
+<div class="dig"><ul aria-label="Hon'ble dignitaries"><li><i></i><span><b>Shri. Jishnu Dev Varma</b><span>Hon'ble Governor</span></span></li><li><i></i><span><b>Shri. Devendra Fadnavis</b><span>Hon'ble Chief Minister</span></span></li><li><i></i><span><b>Shri. Eknath Shinde</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Smt. Sunetra Ajitdada Pawar</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Shri. Dattatray Bharane</b><span>Hon'ble Minister, Agriculture</span></span></li><li><i></i><span><b>Shri. Bharatsheth Gogawale</b><span>Hon'ble Minister (EGS, Horticulture)</span></span></li><li><i></i><span><b>Adv. Ashish Jaiswal</b><span>Hon'ble MoS, Agriculture</span></span></li></ul></div>
+
+<main>
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1>Transforming Maharashtra’s agriculture with AI and emerging technologies.</h1>
+      <p class="mr" lang="mr">एआय व उदयोन्मुख तंत्रज्ञानाद्वारे महाराष्ट्राच्या शेतीचे परिवर्तन.</p>
+    </div>
+    <div class="side">
+      <p>The Department of Agriculture’s dedicated centre for bringing AI and emerging technologies to the whole agricultural value chain, from field to market.</p>
+      <div class="cta"><a class="btn solid" href="#">Explore opportunities</a><a class="btn" href="#">What AIAIC does</a></div>
+      <p class="gov">Proposals are assessed by AIAIC, evaluated by the State-Level Technical Committee (SLTC) and sanctioned by the State-Level Steering Committee (SLSC).</p>
+    </div>
+  </div>
+</section>
+<div style="background:var(--indigo-2);color:#fff"><div class="wrap"><div class="facts" style="margin-top:0">
+  <div><b>8</b><span>policy priorities</span><small>MahaAgri-AI Policy 2025–2029</small></div>
+  <div><b>4</b><span>AI innovation centres at State Agricultural Universities</span><small>Policy, Priority 1</small></div>
+  <div><b>17</b><span>problem statements in the first Call for Proposals</span><small>CfP 1, 2025</small></div>
+  <div><b>₹500 cr</b><span>initial allocation, proposed (not spend)</span><small>Policy, Part E</small></div>
+</div></div></div>
+
+<section class="live"><div class="wrap">
+  <div class="head"><h2>What’s live, and what’s coming<span lang="mr">सध्या काय कार्यरत आहे</span></h2><p>Four shared platforms under the MahaAgri-AI Policy. The bar shows how far each has come: operational, under implementation or planned.</p></div>
+  <div class="ledger">
+    <a class="row" href="#"><h3>MahaAgX</h3><p>Agriculture Data Exchange and Sandbox (ADeX under the MahaAgri-AI Policy)</p><span class="meter m3"><i><b></b><b></b><b></b></i>Operational</span></a>
+    <a class="row" href="#"><h3>MahaVISTAAR</h3><p>AI-powered farmer advisory</p><span class="meter m3"><i><b></b><b></b><b></b></i>Operational</span></a>
+    <a class="row" href="#"><h3>Remote Sensing &amp; Geospatial Intelligence Engine</h3><p>Shared geospatial intelligence for departments</p><span class="meter m2"><i><b></b><b></b><b></b></i>Under implementation</span></a>
+    <a class="row" href="#"><h3>Agri-Food Traceability &amp; Quality Certification Platform</h3><p>Farm-to-fork traceability</p><span class="meter m2"><i><b></b><b></b><b></b></i>Under implementation</span></a>
+  </div>
+</div></section>
+
+<section class="spec"><div class="wrap">
+  <h2>Direction B: foundations</h2>
+  <div class="spec-grid">
+    <div><div class="sw">
+      <div style="background:var(--indigo);color:#fff">Indigo #1F2B5E<br>institution, headers</div>
+      <div style="background:var(--indigo-2);color:#fff">Indigo light #34438A<br>bands, links</div>
+      <div style="background:var(--haldi)">Haldi #E3A72F<br>actions, signals</div>
+      <div style="background:var(--ink);color:#fff">Ink #151A2E<br>text</div>
+      <div style="background:var(--indigo-wash)">Wash #E9ECF6<br>quiet bands</div>
+      <div style="background:#fff;box-shadow:inset 0 0 0 1px var(--rule)">Paper #FFFFFF<br>page</div>
+    </div><p class="note">Indigo was grown and dyed across the Deccan. Haldi (turmeric) is the one warm colour, kept for actions and the governance line.</p></div>
+    <div class="type"><div class="d">IBM Plex Sans</div><div class="dm" lang="mr">प्लेक्स देवनागरी</div><p>A sober, open family with a full Devanagari companion. English sets in semibold, Marathi in light at the same size, so both read as one statement.</p></div>
+    <div><span class="meter m3"><i><b></b><b></b><b></b></i>Operational</span><br><span class="meter m2"><i><b></b><b></b><b></b></i>Under implementation</span><br><span class="meter m1"><i><b></b><b></b><b></b></i>Planned</span><p class="note">The status meter adds a sense of progress to the status word. "Proposed" and "Status to be confirmed" use a dashed outline with no fill.</p></div>
+  </div>
+</div></section>
+</main>
+</body>
+</html>
