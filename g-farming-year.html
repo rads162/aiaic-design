@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Concept G · The farming year · AIAIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept G, "The farming year": the hero is Maharashtra's crop calendar. It knows the season, and shows where AI and emerging technologies help through the year. */
+:root{
+  --paper:#FFFFFF; --soft:#F4F8F2; --ink:#12212E; --ink-2:#4B5B66; --line:#DDE5DF;
+  --kharif:#1E8A4C; --rabi:#C98A00; --rabi-text:#8A5B00; --summer:#2D7FD3; --action:#1859C9;
+  --display:"Red Hat Display","Noto Sans Devanagari",system-ui,sans-serif; --text:"Red Hat Text","Noto Sans Devanagari",system-ui,sans-serif;
+  --s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;--s9:100px;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--text)}
+:lang(mr){font-family:"Noto Sans Devanagari",sans-serif;line-height:1.75}
+a{color:inherit;text-underline-offset:3px} :focus-visible{outline:3px solid var(--action);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.01em}
+h2{font-size:36px;font-weight:700;line-height:1.15;margin:0}
+.sub{color:var(--ink-2);margin:var(--s3) 0 0;max-width:60ch}
+section{padding:var(--s9) 0}
+.marker{background:var(--ink);color:#fff;font-size:13px;padding:5px 16px;text-align:center}
+.gov{background:var(--soft);font-size:13px;color:var(--ink-2)}.gov .wrap{display:flex;align-items:center;gap:10px;min-height:36px}.gov i{width:16px;height:20px;border:1px dashed var(--ink-2);border-radius:3px}.gov p{margin:0 auto 0 0}.gov a{font-weight:600;color:var(--ink)}
+.bar{display:flex;align-items:center;gap:var(--s5);min-height:78px}
+.lock{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo{width:42px;height:42px;border-radius:50%;border:1.5px dashed var(--kharif);display:grid;place-items:center;font-size:9px;line-height:1.1;text-align:center;color:var(--kharif)}
+.lock b{display:block;font-family:var(--display);font-size:22px;font-weight:700;line-height:1}
+.lock small{display:block;font-size:13px;color:var(--ink-2);line-height:1.3;max-width:220px;margin-top:2px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15.5px;font-weight:500}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;border:1.5px solid var(--ink);background:none;font:inherit;font-size:15.5px;font-weight:600;text-decoration:none;color:var(--ink);cursor:pointer}
+.btn.go{background:var(--action);border-color:var(--action);color:#fff}
+.menu{display:none}
+.dig{border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12.5px}
+.dig ul{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;list-style:none;margin:0 auto;padding:10px 32px;max-width:1440px}
+.dig li{display:flex;gap:8px;align-items:center;line-height:1.3}.dig i{flex:none;width:34px;height:34px;border-radius:50%;border:1px dashed #9DB0A4;background:var(--soft)}.dig b{display:block;font-weight:600}.dig span span{color:var(--ink-2)}
+
+/* Hero */
+.hero{padding:var(--s8) 0 var(--s8)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s7);align-items:center}
+.hero h1{font-size:clamp(40px,4.6vw,62px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}
+.hero .mr{font-size:clamp(20px,1.8vw,25px);font-weight:600;color:var(--kharif);margin:var(--s5) 0 0}
+.hero .lead{font-size:19px;color:var(--ink-2);margin:var(--s5) 0 var(--s6);max-width:46ch}
+.cta{display:flex;gap:var(--s3);flex-wrap:wrap}
+.govline{margin:var(--s6) 0 0;padding:var(--s3) var(--s4);background:var(--soft);border-radius:10px;font-size:15px;color:var(--ink-2);max-width:56ch}
+.year{position:relative}
+.year svg{width:100%;height:auto;display:block;overflow:visible}
+.seasons{display:flex;gap:8px;justify-content:center;margin-top:var(--s4)}
+.seasons button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.seasons button i{width:10px;height:10px;border-radius:50%}
+.seasons button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.now{margin-top:var(--s5);border-left:4px solid var(--c,var(--rabi));padding:var(--s2) 0 var(--s2) var(--s5)}
+.now h3{font-size:22px;margin:0 0 4px}
+.now p{margin:0 0 var(--s3);color:var(--ink-2)}
+.helps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:6px;font-size:15px}
+.helps li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.helps b{font-weight:600}
+.st{font-size:12.5px;font-weight:600;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.st.op{background:#E2F3E8;color:#14673A}.st.ui{background:#FFF1D2;color:#7A5000}
+.wobble{transition:opacity .3s}
+.year .cap{font-size:13px;color:var(--ink-2);text-align:center;margin:var(--s2) 0 0}
+
+/* Ways in */
+.ways{background:var(--soft);padding:var(--s6) 0}
+.ways ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4);list-style:none;margin:0;padding:0}
+.ways a{display:flex;flex-direction:column;gap:2px;text-decoration:none;padding:var(--s4) var(--s4) var(--s4) 0;border-top:3px solid var(--ink)}
+.ways b{font-family:var(--display);font-size:18px}.ways span{font-size:14.5px;color:var(--ink-2)}
+.ways a:hover b{text-decoration:underline}
+
+/* Platforms as a value chain: field to market */
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:var(--s7);position:relative}
+.chain::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--line)}
+.step{position:relative;padding:0 var(--s5) 0 0}
+.step .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--c);position:relative;z-index:1;margin-bottom:var(--s4)}
+.step small{display:block;font-size:13px;color:var(--ink-2);font-weight:600}
+.step h3{font-size:22px;margin:2px 0 6px;line-height:1.2}
+.step p{margin:0 0 var(--s3);color:var(--ink-2);font-size:15.5px}
+.step a{font-weight:600;font-size:15px;color:var(--action)}
+
+/* Take part */
+.take{background:var(--ink);color:#fff}
+.take .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s7);margin-top:var(--s6)}
+.take h2{color:#fff}
+.take .sub{color:#B9C7CF}
+.opencall{background:#fff;color:var(--ink);border-radius:16px;padding:var(--s5)}
+.opencall .st{display:inline-block;margin-bottom:var(--s3)}
+.opencall h3{font-size:22px;margin:0 0 var(--s2);line-height:1.25}
+.opencall p{margin:0 0 var(--s4);color:var(--ink-2)}
+.nextsteps h3{font-size:20px;margin:0 0 var(--s3)}
+.nextsteps ul{margin:0 0 var(--s5);padding-left:1.1em;color:#D3DEE4}
+.nextsteps li{margin-bottom:var(--s2)}
+.nextsteps a{color:#fff;font-weight:600}
+.themes{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.themes a{display:inline-flex;min-height:40px;align-items:center;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);text-decoration:none;font-size:15px}
+.themes a:hover{background:rgba(255,255,255,.1)}
+
+/* Facts + network + progress */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s7);margin-top:var(--s6)}
+.three h3{font-size:20px;margin:0 0 var(--s3)}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:flex;justify-content:space-between;gap:var(--s4);padding:10px 0;border-bottom:1px solid var(--line)}
+.facts b{font-family:var(--display);font-size:22px}
+.facts span{color:var(--ink-2);font-size:15px;text-align:right}
+.src{font-size:13px;color:var(--ink-2);margin-top:var(--s2)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.list time,.list .meta{display:block;font-size:13px;color:var(--ink-2)}
+.list a{font-weight:600;text-decoration:none}.list a:hover{text-decoration:underline}
+
+footer{background:var(--soft);padding:var(--s8) 0 var(--s6);font-size:15px;border-top:1px solid var(--line)}
+.fcols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s5)}
+.fcols h2{font-size:15px;margin-bottom:var(--s3)}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin-bottom:6px}.fcols a{text-decoration:none}.fcols a:hover{text-decoration:underline}
+.fbase{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+
+@media (max-width:1080px){nav,.hide{display:none}.menu{display:inline-flex}}
+@media (max-width:900px){
+  .wrap{padding:0 20px} section{padding:var(--s8) 0}
+  .dig ul{display:flex;overflow-x:auto;padding:10px 20px;scroll-padding-left:20px}.dig li{flex:0 0 200px}
+  .hero .wrap,.take .grid,.three{grid-template-columns:1fr;gap:var(--s6)}
+  .ways ul{grid-template-columns:1fr 1fr}
+  .chain{grid-template-columns:1fr 1fr;gap:var(--s6) 0}.chain::before{display:none}
+  .helps{grid-template-columns:1fr}
+  .fcols{grid-template-columns:1fr 1fr}
+  .lock small{display:none}
+}
+@media (max-width:520px){.ways ul,.chain{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="marker">Design prototype, round 3 · Concept G "The farming year" · not the official website</div>
+<div class="gov"><div class="wrap"><i aria-hidden="true"></i><p>Department of Agriculture, Government of Maharashtra</p><a href="#" lang="mr">मराठी</a></div></div>
+<header><div class="wrap bar">
+  <a class="lock" href="#"><span class="logo">Logo<br>CR-08</span><span><b>AIAIC</b><small>Artificial Intelligence &amp; AgriTech Innovation Centre</small></span></a>
+  <nav aria-label="Main"><ul><li><a href="#">About</a></li><li><a href="#">Policy</a></li><li><a href="#">Innovation</a></li><li><a href="#">Platforms</a></li><li><a href="#">Ecosystem</a></li><li><a href="#">AI4Agri</a></li><li><a href="#">Resources</a></li></ul></nav>
+  <a class="btn hide" href="#">Search</a><a class="btn go hide" href="#take">Opportunities</a><button class="btn menu" type="button">Menu</button>
+</div></header>
+<div class="dig"><ul aria-label="Hon'ble dignitaries"><li><i></i><span><b>Shri. Jishnu Dev Varma</b><span>Hon'ble Governor</span></span></li><li><i></i><span><b>Shri. Devendra Fadnavis</b><span>Hon'ble Chief Minister</span></span></li><li><i></i><span><b>Shri. Eknath Shinde</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Smt. Sunetra Ajitdada Pawar</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Shri. Dattatray Bharane</b><span>Hon'ble Minister, Agriculture</span></span></li><li><i></i><span><b>Shri. Bharatsheth Gogawale</b><span>Hon'ble Minister (EGS, Horticulture)</span></span></li><li><i></i><span><b>Adv. Ashish Jaiswal</b><span>Hon'ble MoS, Agriculture</span></span></li></ul></div>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Transforming Maharashtra’s agriculture with AI and emerging technologies.</h1>
+    <p class="mr" lang="mr">एआय व उदयोन्मुख तंत्रज्ञानाद्वारे महाराष्ट्राच्या शेतीचे परिवर्तन.</p>
+    <p class="lead">The Department of Agriculture’s dedicated centre for bringing AI and emerging technologies to the whole agricultural value chain, from field to market.</p>
+    <div class="cta"><a class="btn go" href="#take">Explore opportunities</a><a class="btn" href="#chain">What AIAIC does</a></div>
+    <p class="govline">Proposals are assessed by AIAIC, evaluated by the State-Level Technical Committee (SLTC) and sanctioned by the State-Level Steering Committee (SLSC).</p>
+  </div>
+  <div class="year">
+    <svg id="ring" viewBox="0 0 520 520" role="img" aria-labelledby="ring-t"><title id="ring-t">Maharashtra's farming year: kharif from June to October, rabi from November to March, summer from March to May. Today is in the rabi season.</title></svg>
+    <div class="seasons" role="group" aria-label="Choose a season">
+      <button type="button" data-s="kharif" aria-pressed="false"><i style="background:var(--kharif)"></i>Kharif</button>
+      <button type="button" data-s="rabi" aria-pressed="true"><i style="background:var(--rabi)"></i>Rabi</button>
+      <button type="button" data-s="summer" aria-pressed="false"><i style="background:var(--summer)"></i>Summer</button>
+    </div>
+    <div class="now" id="now" aria-live="polite"></div>
+    <p class="cap">A general crop calendar for Maharashtra. Timing varies by district and rainfall.</p>
+  </div>
+</div></section>
+
+<nav class="ways" aria-label="Find your way in"><div class="wrap"><ul>
+  <li><a href="#"><b>Startups and companies</b><span>Calls, pilots, data</span></a></li>
+  <li><a href="#"><b>Researchers and universities</b><span>AI3Cs, joint proposals</span></a></li>
+  <li><a href="#"><b>Government</b><span>Progress, governance</span></a></li>
+  <li><a href="#"><b>Investors and partners</b><span>Portfolio, partnering</span></a></li>
+  <li><a href="#"><b>Farmers and FPOs</b><span lang="mr">शेतकरी व FPO साठी</span></a></li>
+</ul></div></nav>
+
+<section id="chain"><div class="wrap">
+  <h2>From field to market</h2>
+  <p class="sub">Four shared platforms under the MahaAgri-AI Policy, along the value chain. Each shows its real status.</p>
+  <div class="chain">
+    <div class="step" style="--c:var(--kharif)"><span class="dot"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1E8A4C" stroke-width="2"><path d="M4 6h18v11H11l-5 4v-4H4z"/></svg></span><small>Advice to farmers</small><h3>MahaVISTAAR</h3><p>AI-powered farmer advisory. <span class="st op">Operational</span></p><a href="#">About MahaVISTAAR</a></div>
+    <div class="step" style="--c:var(--summer)"><span class="dot"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#2D7FD3" stroke-width="2"><circle cx="13" cy="13" r="9"/><circle cx="13" cy="13" r="4"/><path d="M13 2v4M13 20v4"/></svg></span><small>Watching the fields</small><h3>Remote Sensing &amp; Geospatial Intelligence Engine</h3><p>Shared geospatial intelligence for departments. <span class="st ui">Under implementation</span></p><a href="#">About the engine</a></div>
+    <div class="step" style="--c:var(--rabi)"><span class="dot"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#C98A00" stroke-width="2"><circle cx="5" cy="13" r="2.5"/><circle cx="13" cy="13" r="2.5"/><circle cx="21" cy="13" r="2.5"/><path d="M7.5 13h3M15.5 13h3"/></svg></span><small>To the market</small><h3>Agri-Food Traceability &amp; Quality Certification Platform</h3><p>Farm-to-fork traceability. <span class="st ui">Under implementation</span></p><a href="#">About the platform</a></div>
+    <div class="step" style="--c:var(--action)"><span class="dot"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1859C9" stroke-width="2"><ellipse cx="13" cy="6" rx="8" ry="3"/><path d="M5 6v13c0 1.7 3.6 3 8 3s8-1.3 8-3V6M5 12.5c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><small>Underneath it all: data</small><h3>MahaAgX</h3><p>Agriculture Data Exchange and Sandbox. <span class="st op">Operational</span></p><a href="#">About MahaAgX</a></div>
+  </div>
+</div></section>
+
+<section class="take" id="take"><div class="wrap">
+  <h2>Take part</h2><p class="sub">Open opportunities, and how to get ready for the next call.</p>
+  <div class="grid">
+    <div class="opencall"><span class="st op">Open now</span><h3>AI3C contractual recruitment at Vasantrao Naik Marathwada Krishi Vidyapeeth, Parbhani</h3><p>Closes 16 November 2026. Apply on the university’s website.</p><a class="btn" href="#">Read the notice</a></div>
+    <div class="nextsteps"><h3>No Call for Proposals is open right now</h3>
+      <ul><li>The first Call for Proposals has closed, and 3 proposals have been finalised. <a href="#">See CfP 1 and its results</a></li><li>Read the 17 priority problem statements, so you are ready for the next call. <a href="#">Problem statements</a></li></ul>
+      <ul class="themes" aria-label="Problem statements by theme"><li><a href="#">Climate and crops</a></li><li><a href="#">Post-harvest</a></li><li><a href="#">Mechanization</a></li><li><a href="#">Adoption</a></li><li><a href="#">Soil and inputs</a></li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Progress under the policy</h2>
+  <div class="three">
+    <div><h3>The policy in figures</h3><ul class="facts"><li><b>2025–29</b><span>policy period</span></li><li><b>8</b><span>priorities</span></li><li><b>10</b><span>strategic objectives</span></li><li><b>₹500 cr</b><span>initial allocation, proposed (not spend)</span></li></ul><p class="src">Source: MahaAgri-AI Policy 2025–2029; allocation, Part E.</p></div>
+    <div><h3>AI innovation centres</h3><ul class="list"><li><a href="#">AI3C, MPKV Rahuri</a><span class="meta">Recruiting core team</span></li><li><a href="#">AI3C, VNMKV Parbhani</a><span class="meta">Recruiting core team</span></li><li><a href="#">AI3C, PDKV Akola</a><span class="meta">Stage to be confirmed</span></li><li><a href="#">AI3C, Dr BSKKV Dapoli</a><span class="meta">Stage to be confirmed</span></li></ul></div>
+    <div><h3>Latest</h3><ul class="list"><li><time>7 November 2026</time>AI3Cs under implementation at all four State Agricultural Universities</li><li><time>6 November 2026</time><a href="#">First Call for Proposals: three proposals finalised</a></li><li><time>6 November 2026</time>MahaVISTAAR farmer advisory operational in Marathi and English</li><li><time>22–23 February 2026</time><a href="#">AI4Agri 2026</a> <span class="meta">Details awaiting verification</span></li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><h2>AIAIC</h2><ul><li><a href="#">About AIAIC</a></li><li><a href="#">Governance</a></li><li><a href="#">Leadership and team</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div><h2>Take part</h2><ul><li><a href="#">Opportunities</a></li><li><a href="#">Problem statements</a></li><li><a href="#">Projects and pilots</a></li><li><a href="#">Partner with AIAIC</a></li></ul></div>
+    <div><h2>Platforms</h2><ul><li><a href="#">MahaAgX</a></li><li><a href="#">MahaVISTAAR</a></li><li><a href="#">Remote Sensing Engine</a></li><li><a href="#">Traceability Platform</a></li></ul></div>
+    <div><h2>Resources</h2><ul><li><a href="#">News</a></li><li><a href="#">Documents</a></li><li><a href="#">FAQs</a></li><li><a href="#">Glossary</a></li></ul></div>
+    <div><h2>Help</h2><ul><li><a href="#">Transparency and RTI</a></li><li><a href="#">Accessibility</a></li><li><a href="#">Privacy</a></li><li><a href="#">Sitemap</a></li></ul></div>
+  </div>
+  <p class="fbase">103, 10th Floor, Maker Tower F, Cuffe Parade, Colaba, Mumbai 400005. General contact awaiting CR-05.</p>
+</div></footer>
+
+<script>
+(function(){
+  // The farming year as a ring, January at the top. Seasons from general Maharashtra practice; "today" is the prototype's fixed date (8 Nov 2026).
+  const svg=document.getElementById('ring'), NS='http://www.w3.org/2000/svg', C=260, R=190;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const S={
+    kharif:{name:'Kharif season',when:'June to October, with the monsoon',col:'#1E8A4C',from:152,to:304,
+      text:'Sowing with the monsoon rains: crops such as soybean, cotton, tur and paddy.'},
+    rabi:{name:'Rabi season',when:'November to March, after the monsoon',col:'#C98A00',from:305,to:440,
+      text:'Sowing on stored soil moisture and irrigation: crops such as wheat, gram and rabi jowar.'},
+    summer:{name:'Summer',when:'March to May',col:'#2D7FD3',from:75,to:151,
+      text:'Summer crops where water allows, and planning for the next kharif.'}};
+  const HELPS='<ul class="helps"><li><b>MahaVISTAAR</b> advice <span class="st op">Operational</span></li><li><b>MahaAgX</b> data <span class="st op">Operational</span></li><li><b>Remote Sensing</b> monitoring <span class="st ui">Under implementation</span></li><li><b>Traceability</b> at market <span class="st ui">Under implementation</span></li></ul>';
+  const ang=d=>(-90+360*d/365)*Math.PI/180, pt=(d,r)=>[C+Math.cos(ang(d))*r,C+Math.sin(ang(d))*r];
+  function arc(d0,d1,r){const [x0,y0]=pt(d0,r),[x1,y1]=pt(d1,r);const large=(d1-d0)>182.5?1:0;return `M${x0} ${y0}A${r} ${r} 0 ${large} 1 ${x1} ${y1}`;}
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;};
+  el('circle',{cx:C,cy:C,r:R,fill:'none',stroke:'#E6ECE7','stroke-width':34});
+  const arcs={};
+  for(const k in S){const s=S[k]; arcs[k]=el('path',{d:arc(s.from,Math.min(s.to,s.from+364),R),fill:'none',stroke:s.col,'stroke-width':34,'stroke-linecap':'butt',opacity:.9});}
+  const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], md=[0,31,59,90,120,151,181,212,243,273,304,334];
+  md.forEach((d,i)=>{const [x0,y0]=pt(d,R-26),[x1,y1]=pt(d,R+26);el('line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:'#fff','stroke-width':2});
+    const [tx,ty]=pt(d+15,R+48);const t=el('text',{x:tx,y:ty+5,'text-anchor':'middle','font-size':14,'font-family':'Red Hat Text,sans-serif',fill:'#4B5B66'});t.textContent=M[i];});
+  // inner rings: the four platforms work all year
+  [[R-58,'#1859C9'],[R-74,'#1E8A4C']].forEach(([r,c])=>el('circle',{cx:C,cy:C,r,fill:'none',stroke:c,'stroke-width':2,'stroke-dasharray':'2 6',opacity:.6}));
+  const t1=el('text',{x:C,y:C-18,'text-anchor':'middle','font-size':18,'font-family':'Red Hat Display,sans-serif','font-weight':700,fill:'#12212E'}); t1.textContent='Today';
+  const t2=el('text',{x:C,y:C+12,'text-anchor':'middle','font-size':26,'font-family':'Red Hat Display,sans-serif','font-weight':700,fill:'#8A5B00'}); t2.textContent='Rabi sowing';
+  const t3=el('text',{x:C,y:C+40,'text-anchor':'middle','font-size':14,'font-family':'Red Hat Text,sans-serif',fill:'#4B5B66'}); t3.textContent='8 November 2026';
+  const today=311; // 8 Nov
+  const hand=el('line',{x1:C,y1:C,x2:C,y2:C-R-24,stroke:'#12212E','stroke-width':2.5,'stroke-linecap':'round'});
+  const knob=el('circle',{cx:C,cy:C-R,r:11,fill:'#fff',stroke:'#12212E','stroke-width':3});
+  function setHand(d){const [x,y]=pt(d,R+24),[kx,ky]=pt(d,R),[ix,iy]=pt(d,R-44);hand.setAttribute('x1',ix);hand.setAttribute('y1',iy);hand.setAttribute('x2',x);hand.setAttribute('y2',y);knob.setAttribute('cx',kx);knob.setAttribute('cy',ky);}
+  if(reduce){setHand(today);}else{const t0=performance.now();(function go(){const p=Math.min(1,(performance.now()-t0)/2200),e=1-Math.pow(1-p,3);setHand(today*e);if(p<1)requestAnimationFrame(go);})();}
+  const now=document.getElementById('now'), btns=[...document.querySelectorAll('.seasons button')];
+  function show(k){const s=S[k];now.style.setProperty('--c',s.col);
+    now.innerHTML=`<h3>${s.name}</h3><p>${s.when}. ${s.text}</p>`+HELPS;
+    btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===k)));
+    for(const a in arcs) arcs[a].setAttribute('opacity',a===k?1:.35);}
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.s)));
+  show('rabi');
+})();
+</script>
+</body>
+</html>
