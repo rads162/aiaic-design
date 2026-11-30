@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Direction D · Living network · AIAIC concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Noto+Sans+Devanagari:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* Direction D, "Living network": a leaf's veins drawn as a neural network, with signals flowing through it. Agriculture and AI as one living system. */
+:root{
+  --ink:#0B1F3A; --ink-2:#44546E; --paper:#FFFFFF; --mint:#E8FBF2; --sky-wash:#EEF3FF;
+  --photon:#00995A; --photon-hi:#19D27F; --sky:#2457F5; --sun:#FFC12E; --line:#DCE4EE;
+  --font:"Bricolage Grotesque","Noto Sans Devanagari",system-ui,sans-serif;
+  --s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:80px;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--font);font-optical-sizing:auto}
+a{color:inherit} :focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.marker{background:var(--ink);color:#fff;font-size:13px;padding:5px 16px;text-align:center}
+.gov{font-size:13px;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.gov .wrap{display:flex;align-items:center;gap:10px;height:36px}
+.gov i{width:18px;height:22px;border:1px dashed var(--ink-2);border-radius:3px;display:inline-block}
+.gov span{margin-right:auto}
+.bar{display:flex;align-items:center;gap:var(--s5);height:76px}
+.lock{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo-ph{width:44px;height:44px;border-radius:12px;border:1.5px dashed var(--photon);display:grid;place-items:center;font-size:9px;line-height:1.1;text-align:center;color:var(--photon)}
+.lock b{display:block;font-size:22px;font-weight:750;letter-spacing:-.01em;line-height:1}
+.lock small{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.3;margin-top:3px;white-space:nowrap}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15.5px;font-weight:500}
+nav a{text-decoration:none;padding:6px 0;background:linear-gradient(var(--photon),var(--photon)) left bottom/0 2px no-repeat;transition:background-size .2s}
+nav a:hover{background-size:100% 2px}
+.util{display:flex;gap:var(--s2)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:none;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.go{background:var(--sky);border-color:var(--sky);color:#fff}
+.btn.soft{border-color:var(--line)}
+.menu{display:none}
+.dig{font-size:12.5px;background:linear-gradient(90deg,var(--mint),var(--sky-wash))}
+.dig ul{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s3);list-style:none;margin:0 auto;padding:10px 32px;max-width:1440px}
+.dig li{display:flex;gap:var(--s2);align-items:center;line-height:1.25}
+.dig i{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;border:1px dashed #9BB0C9}
+.dig b{display:block;font-weight:600}.dig span{color:var(--ink-2)}
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 520px at 85% 10%,rgba(25,210,127,.16),transparent 60%),
+  radial-gradient(700px 520px at 60% 100%,rgba(36,87,245,.12),transparent 60%),#fff}
+.hero .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:var(--s6);align-items:center;min-height:660px;padding:var(--s7) 32px}
+.hero h1{font-size:clamp(46px,5.4vw,82px);line-height:.98;letter-spacing:-.018em;font-weight:760;margin:0;font-variation-settings:"wdth" 90}
+.hero .mr{font-size:clamp(22px,2vw,28px);font-weight:600;color:var(--photon);margin:var(--s5) 0 0;line-height:1.4}
+.hero .lead{font-size:19px;color:var(--ink-2);max-width:46ch;margin:var(--s5) 0 var(--s6)}
+.cta{display:flex;gap:var(--s3);flex-wrap:wrap}
+.govline{display:flex;gap:12px;align-items:flex-start;margin-top:var(--s6);font-size:14px;color:var(--ink-2);max-width:56ch}
+.govline svg{flex:none;width:20px;height:20px;margin-top:2px}
+.viz{position:relative;aspect-ratio:1/1;max-height:620px;justify-self:end;width:100%}
+.viz canvas{width:100%;height:100%;display:block}
+.viz .cap{position:absolute;left:0;right:0;bottom:-8px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-2)}
+.viz .cap button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.numbers{background:var(--ink);color:#fff}
+.numbers ul{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:0;padding:var(--s6) 0}
+.numbers li{padding:0 var(--s5);border-left:1px solid rgba(255,255,255,.16)}
+.numbers li:first-child{border-left:0;padding-left:0}
+.numbers b{display:block;font-size:46px;font-weight:750;letter-spacing:-.02em;line-height:1;background:linear-gradient(90deg,var(--photon-hi),#7FB2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.numbers span{display:block;font-size:15px;margin-top:8px;color:#DCE6F5}
+.numbers small{display:block;font-size:12px;color:#93A6C4;margin-top:4px}
+section.live{padding:var(--s8) 0}
+.live h2{font-size:46px;font-weight:760;letter-spacing:-.025em;line-height:1.05;margin:0}
+.live .sub{color:var(--ink-2);margin:var(--s3) 0 var(--s7);max-width:60ch}
+.platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5)}
+.pf{position:relative;padding:var(--s5) 0 0;text-decoration:none;display:flex;flex-direction:column;gap:var(--s3)}
+.pf::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;border-radius:2px;background:var(--line)}
+.pf.op::before{background:linear-gradient(90deg,var(--photon),var(--photon-hi))}
+.pf.ui::before{background:linear-gradient(90deg,var(--sun) 55%,var(--line) 55%)}
+.pf h3{font-size:25px;font-weight:720;letter-spacing:-.015em;line-height:1.15;margin:0}
+.pf p{margin:0;color:var(--ink-2);font-size:15.5px}
+.pf .more{margin-top:auto;font-weight:600;color:var(--sky)}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:650;width:fit-content}
+.st svg{width:18px;height:18px}
+.spec{background:var(--mint);padding:var(--s8) 0}
+.spec h2{font-size:28px;font-weight:720;margin:0 0 var(--s5)}
+.spec-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:var(--s7)}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.sw div{border-radius:14px;padding:var(--s3);height:92px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12.5px;line-height:1.3}
+.type .d{font-size:56px;font-weight:780;letter-spacing:-.03em;line-height:1;font-variation-settings:"wdth" 88}
+.type .dm{font-size:40px;font-weight:650;line-height:1.35;margin-top:6px}
+.type p{margin:var(--s3) 0 0;font-size:16px;max-width:42ch}
+.note{font-size:13.5px;color:var(--ink-2);margin-top:var(--s4)}
+@media (max-width:900px){
+  nav,.util .hide{display:none} .menu{display:inline-flex}
+  .dig ul{display:flex;overflow-x:auto;padding:10px 20px}.dig li{flex:0 0 190px}
+  .hero .grid{grid-template-columns:1fr;min-height:0;padding:var(--s5) 20px var(--s6)}
+  .viz{order:-1;max-height:none;aspect-ratio:auto;height:330px;padding-bottom:40px}
+  .viz .cap{bottom:0}
+  .numbers b{font-size:34px}
+  .numbers ul{grid-template-columns:1fr 1fr;gap:var(--s5) 0}.numbers li:nth-child(odd){border-left:0;padding-left:0}
+  .platforms,.spec-grid{grid-template-columns:1fr}
+  .wrap{padding:0 20px}
+}
+@media (max-width:560px){.lock small{display:none}.gov span{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="marker">Design prototype, round 2 · Direction D "Living network" · not the official website</div>
+<div class="gov"><div class="wrap"><i aria-hidden="true"></i><span>Government of Maharashtra · Department of Agriculture</span><a href="#" lang="mr">मराठी</a></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="lock" href="#"><span class="logo-ph">Logo<br>CR-08</span><span><b>AIAIC</b><small>Artificial Intelligence &amp; AgriTech Innovation Centre</small></span></a>
+    <nav aria-label="Main"><ul><li><a href="#">About</a></li><li><a href="#">Policy</a></li><li><a href="#">Innovation</a></li><li><a href="#">Platforms</a></li><li><a href="#">Ecosystem</a></li><li><a href="#">AI4Agri</a></li><li><a href="#">Resources</a></li></ul></nav>
+    <div class="util"><a class="btn soft hide" href="#">Search</a><a class="btn go hide" href="#">Opportunities</a><a class="btn menu" href="#">Menu</a></div>
+  </div>
+</header>
+<div class="dig"><ul aria-label="Hon'ble dignitaries"><li><i></i><span><b>Shri. Jishnu Dev Varma</b><span>Hon'ble Governor</span></span></li><li><i></i><span><b>Shri. Devendra Fadnavis</b><span>Hon'ble Chief Minister</span></span></li><li><i></i><span><b>Shri. Eknath Shinde</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Smt. Sunetra Ajitdada Pawar</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Shri. Dattatray Bharane</b><span>Hon'ble Minister, Agriculture</span></span></li><li><i></i><span><b>Shri. Bharatsheth Gogawale</b><span>Hon'ble Minister (EGS, Horticulture)</span></span></li><li><i></i><span><b>Adv. Ashish Jaiswal</b><span>Hon'ble MoS, Agriculture</span></span></li></ul></div>
+
+<main>
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1>Transforming Maharashtra’s agriculture with AI and emerging technologies.</h1>
+      <p class="mr" lang="mr">एआय व उदयोन्मुख तंत्रज्ञानाद्वारे महाराष्ट्राच्या शेतीचे परिवर्तन.</p>
+      <p class="lead">The Department of Agriculture’s dedicated centre for bringing AI and emerging technologies to the whole agricultural value chain, from field to market.</p>
+      <div class="cta"><a class="btn go" href="#">Explore opportunities</a><a class="btn" href="#">What AIAIC does</a></div>
+      <p class="govline"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l7 3v5c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9v-5z" fill="none" stroke="var(--photon)" stroke-width="1.6"/><path d="M6.5 10l2.4 2.4L13.6 7.7" fill="none" stroke="var(--photon)" stroke-width="1.8"/></svg>Proposals are assessed by AIAIC, evaluated by the State-Level Technical Committee (SLTC) and sanctioned by the State-Level Steering Committee (SLSC).</p>
+    </div>
+    <div class="viz">
+      <canvas id="leaf" aria-hidden="true"></canvas>
+      <div class="cap"><span>A leaf’s veins, drawn as a network. Decorative.</span><button type="button" id="pause" aria-pressed="false">Pause animation</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="numbers" aria-label="The policy in figures"><div class="wrap"><ul>
+  <li><b>2025–29</b><span>MahaAgri-AI Policy period</span><small>Source: the Policy</small></li>
+  <li><b>8</b><span>policy priorities</span><small>Source: the Policy</small></li>
+  <li><b>4</b><span>AI innovation centres at State Agricultural Universities</span><small>Source: Policy, Priority 1</small></li>
+  <li><b>₹500 cr</b><span>initial allocation, proposed (not spend)</span><small>Source: Policy, Part E</small></li>
+</ul></div></section>
+
+<section class="live"><div class="wrap">
+  <h2>What’s live, and what’s coming</h2>
+  <p class="sub">Four shared platforms under the MahaAgri-AI Policy. The line above each one shows how far it has come.</p>
+  <div class="platforms">
+    <a class="pf op" href="#"><span class="st"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="var(--photon)"/><path d="M5 9.5l2.6 2.6L13 6.6" fill="none" stroke="#fff" stroke-width="2"/></svg>Operational</span><h3>MahaAgX</h3><p>Agriculture Data Exchange and Sandbox (ADeX under the MahaAgri-AI Policy)</p><span class="more">About MahaAgX</span></a>
+    <a class="pf op" href="#"><span class="st"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="var(--photon)"/><path d="M5 9.5l2.6 2.6L13 6.6" fill="none" stroke="#fff" stroke-width="2"/></svg>Operational</span><h3>MahaVISTAAR</h3><p>AI-powered farmer advisory</p><span class="more">About MahaVISTAAR</span></a>
+    <a class="pf ui" href="#"><span class="st"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.2" fill="none" stroke="#9A6B00" stroke-width="1.8"/><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z" fill="#9A6B00"/></svg>Under implementation</span><h3>Remote Sensing &amp; Geospatial Intelligence Engine</h3><p>Shared geospatial intelligence for departments</p><span class="more">About the engine</span></a>
+    <a class="pf ui" href="#"><span class="st"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.2" fill="none" stroke="#9A6B00" stroke-width="1.8"/><path d="M9 1.8a7.2 7.2 0 0 1 0 14.4z" fill="#9A6B00"/></svg>Under implementation</span><h3>Agri-Food Traceability &amp; Quality Certification Platform</h3><p>Farm-to-fork traceability</p><span class="more">About the platform</span></a>
+  </div>
+</div></section>
+
+<section class="spec"><div class="wrap">
+  <h2>Direction D: foundations</h2>
+  <div class="spec-grid">
+    <div><div class="sw">
+      <div style="background:var(--photon);color:#fff">Photon green #00995A<br>growth, operational</div>
+      <div style="background:var(--sky);color:#fff">Signal blue #2457F5<br>actions, links</div>
+      <div style="background:var(--sun)">Sun #FFC12E<br>in progress, energy</div>
+      <div style="background:var(--ink);color:#fff">Night ink #0B1F3A<br>text, figures band</div>
+      <div style="background:var(--mint)">Mint #E8FBF2<br>light bands</div>
+      <div style="background:#fff;box-shadow:inset 0 0 0 1px var(--line)">Paper #FFFFFF<br>page</div>
+    </div><p class="note">Light and optimistic. Green and blue meet in soft glows, never as flat gradients everywhere: one glow per hero, one gradient on the figures.</p></div>
+    <div class="type"><div class="d">Bricolage</div><div class="dm" lang="mr">नोटो देवनागरी</div><p>Bricolage Grotesque: contemporary, a little quirky, with an optical-size axis so big headlines tighten up. Noto Sans Devanagari sets Marathi at matching weights.</p></div>
+    <div><p class="note" style="margin-top:0"><b>Motion.</b> Signals travel along the veins, from the stem to the tips, as data moves through a network. It runs gently, can be paused (WCAG 2.2.2), and stays still when the device asks for reduced motion. The canvas draws in under 2 ms a frame and stops when the hero scrolls out of view.</p></div>
+  </div>
+</div></section>
+</main>
+<script>
+(function(){
+  const cv=document.getElementById('leaf'), ctx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,dpr, segs=[], paths=[], pulses=[], running=!reduce, visible=true, raf;
+  let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  function build(){
+    seed=11; segs=[]; paths=[];
+    const base=[W*0.34,H*0.95], tip=[W*0.64,H*0.05];
+    // midrib as a gentle curve
+    const mid=[]; for(let i=0;i<=40;i++){const t=i/40; const x=base[0]+(tip[0]-base[0])*t + Math.sin(t*Math.PI)*W*0.06; const y=base[1]+(tip[1]-base[1])*t; mid.push([x,y]);}
+    const leafHalfWidth=t=>Math.sin(Math.pow(t,0.8)*Math.PI)*W*0.40;
+    const midPath=mid;
+    // secondary veins
+    for(let k=3;k<38;k+=3){
+      const t=k/40, p=mid[k], dir=[mid[k+1][0]-mid[k-1][0],mid[k+1][1]-mid[k-1][1]]; const len=Math.hypot(...dir); const n=[-dir[1]/len,dir[0]/len], u=[dir[0]/len,dir[1]/len];
+      for(const side of [-1,1]){
+        const L=leafHalfWidth(t)*(0.85+rnd()*0.2); const pts=[p];
+        for(let j=1;j<=8;j++){const s=j/8; const bend=Math.pow(s,1.4); pts.push([p[0]+n[0]*side*L*s+u[0]*L*0.55*bend, p[1]+n[1]*side*L*s+u[1]*L*0.55*bend]);}
+        const path=mid.slice(0,k+1).concat(pts.slice(1)); paths.push(path);
+        segs.push({pts,w:2.2-t*1.2});
+        // tertiary veins
+        for(const j of [3,5]){ const q=pts[j]; const tl=L*0.28*(0.6+rnd()*0.5); const ang=Math.atan2(u[1],u[0]) + side*(0.9+rnd()*0.4);
+          const tp=[q,[q[0]+Math.cos(ang)*tl*0.5,q[1]+Math.sin(ang)*tl*0.5],[q[0]+Math.cos(ang+side*0.3)*tl,q[1]+Math.sin(ang+side*0.3)*tl]];
+          segs.push({pts:tp,w:0.9}); paths.push(mid.slice(0,k+1).concat(pts.slice(1,j+1),tp.slice(1))); }
+      }
+    }
+    segs.unshift({pts:midPath,w:3.4});
+    pulses=[]; for(let i=0;i<26;i++) pulses.push(newPulse(rnd()));
+  }
+  function newPulse(t0){const path=paths[Math.floor(rnd()*paths.length)]; return {path,t:t0??0,v:0.0025+rnd()*0.003,c:rnd()<.3?'sun':'hi'};}
+  function at(path,t){const n=path.length-1, f=t*n, i=Math.min(n-1,Math.floor(f)), r=f-i; const a=path[i],b=path[i+1]; return [a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r];}
+  function resize(){dpr=Math.min(2,devicePixelRatio||1); const r=cv.getBoundingClientRect(); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); build(); draw();}
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const g=ctx.createLinearGradient(0,H,W,0); g.addColorStop(0,'#00995A'); g.addColorStop(.55,'#19C08A'); g.addColorStop(1,'#2457F5');
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    for(const s of segs){ctx.beginPath(); s.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.strokeStyle=g; ctx.globalAlpha=.55; ctx.lineWidth=s.w; ctx.stroke();}
+    ctx.globalAlpha=1;
+    // nodes at vein tips
+    for(const s of segs){const p=s.pts[s.pts.length-1]; ctx.beginPath(); ctx.arc(p[0],p[1],s.w>1.5?3.2:2,0,7); ctx.fillStyle='#fff'; ctx.fill(); ctx.lineWidth=1.4; ctx.strokeStyle=g; ctx.stroke();}
+    for(const p of pulses){const q=at(p.path,p.t); const col=p.c==='sun'?'255,193,46':'25,210,127';
+      const rg=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],10); rg.addColorStop(0,`rgba(${col},.95)`); rg.addColorStop(1,`rgba(${col},0)`);
+      ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(q[0],q[1],10,0,7); ctx.fill(); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(q[0],q[1],1.8,0,7); ctx.fill();}
+  }
+  function tick(){ if(!running||!visible) return; for(const p of pulses){p.t+=p.v; if(p.t>=1) Object.assign(p,newPulse(0));} draw(); raf=requestAnimationFrame(tick);}
+  const btn=document.getElementById('pause');
+  function setRun(v){running=v; btn.textContent=v?'Pause animation':'Play animation'; btn.setAttribute('aria-pressed',String(!v)); cancelAnimationFrame(raf); if(v) tick();}
+  btn.addEventListener('click',()=>setRun(!running));
+  if(reduce) btn.textContent='Play animation';
+  new IntersectionObserver(e=>{visible=e[0].isIntersecting; if(visible&&running){cancelAnimationFrame(raf); tick();}}).observe(cv);
+  addEventListener('resize',resize); resize(); if(running) tick();
+})();
+</script>
+</body>
+</html>

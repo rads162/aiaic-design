@@ -6,23 +6,26 @@
 <meta name="robots" content="noindex, nofollow">
 <title>AIAIC design prototype</title>
 <style>
-:root{--ink:#1D211C;--ink-2:#4B5548;--line:#D5DDD0;--bg:#FFFFFF;--band:#F3F5F1;--accent:#1E6B45}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#EEF1EC;--ink-2:#B9C2B5;--line:#3A4238;--bg:#151815;--band:#1D211C;--accent:#7CC59A}}
+:root{--ink:#14182B;--ink-2:#4A5068;--line:#DCE1EC;--bg:#FFFFFF;--band:#F3F5FA;--accent:#2457F5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#EEF1F8;--ink-2:#B6BDD0;--line:#353B4D;--bg:#12151F;--band:#1A1E2B;--accent:#8FB0FF}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 system-ui,"Segoe UI","Nirmala UI",sans-serif}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .marker{background:var(--band);border-bottom:1px solid var(--line);font-size:14px;padding:8px 16px;text-align:center}
-main{max-width:980px;margin:0 auto;padding:48px 16px 64px}
+main{max-width:1100px;margin:0 auto;padding:48px 16px 64px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px}
-.lead{color:var(--ink-2);max-width:62ch;margin:0 0 36px}
-ul.dirs{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-ul.dirs a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;height:100%}
+h2{font-size:24px;margin:48px 0 6px}
+.lead{color:var(--ink-2);max-width:66ch;margin:0 0 28px}
+.sub{color:var(--ink-2);margin:0 0 20px;max-width:66ch}
+ul.dirs{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+ul.dirs a{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;height:100%}
 ul.dirs a:hover{border-color:var(--accent)}
 ul.dirs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
 ul.dirs div{padding:14px 16px 18px}
 ul.dirs b{display:block;font-size:19px}
 ul.dirs span{display:block;color:var(--ink-2);font-size:15px;margin-top:4px}
+.old ul.dirs img{filter:grayscale(.6);opacity:.85}
 .other{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
 </style>
 </head>
@@ -30,12 +33,25 @@ ul.dirs span{display:block;color:var(--ink-2);font-size:15px;margin-top:4px}
 <div class="marker">Design prototype for review. Not the official AIAIC website.</div>
 <main>
   <h1>AIAIC website: Phase 2 design directions</h1>
-  <p class="lead">Three possible visual directions for the high-fidelity website of the Artificial Intelligence &amp; AgriTech Innovation Centre. Each board shows the home page hero, one real section and the direction's colours and type. Logos and photographs are placeholders until they are supplied.</p>
+  <p class="lead">Visual directions for the high-fidelity website of the Artificial Intelligence &amp; AgriTech Innovation Centre. Each board shows the home page hero, one real section and the direction's colours, type and motion. Logos and photographs are placeholders until they are supplied.</p>
+
+  <h2>Round 2 (30 November 2026)</h2>
+  <p class="sub">Brighter and more forward-looking, as asked: each hero shows AI at work, with one purposeful animation you can pause. The government anchors stay: department line, dignitaries, governance line and sourced figures.</p>
   <ul class="dirs">
-    <li><a href="a-fields.html"><img src="shots/a-fields-desktop.png" alt="Direction A preview: a large narrow headline beside a mosaic of green field plots"><div><b>A. Fields</b><span>Maharashtra from above: farm plots coloured by crop health. Leaf green and turmeric. Anek type for English and Marathi.</span></div></a></li>
-    <li><a href="b-two-scripts.html"><img src="shots/b-two-scripts-desktop.png" alt="Direction B preview: an indigo page with the headline in English and Marathi at almost equal size"><div><b>B. Two scripts</b><span>A public institution that speaks Marathi and English with equal weight. Indigo and haldi. IBM Plex type.</span></div></a></li>
-    <li><a href="c-ghats.html"><img src="shots/c-ghats-desktop.png" alt="Direction C preview: a dark teal page with a serif headline over contour lines"><div><b>C. Ghats</b><span>Contour lines of the Sahyadri and monsoon colours. Ghat teal and sun-break yellow. Tiro Devanagari serif type.</span></div></a></li>
+    <li><a href="d-venation.html"><img src="shots/d-venation-desktop.png" alt="Direction D preview: a bold headline beside a leaf whose veins are drawn as a glowing network"><div><b>D. Living network</b><span>A leaf's veins drawn as a neural network, with signals flowing through it: agriculture and AI as one living system. Photon green and signal blue.</span></div></a></li>
+    <li><a href="e-sky-to-soil.html"><img src="shots/e-sky-to-soil-desktop.png" alt="Direction E preview: a wide geometric headline beside a satellite scene where fields turn into a colourful crop map"><div><b>E. Sky to soil</b><span>A satellite passes and AI maps the fields below, crop by crop. Monsoon blue and dawn orange, with a wide frontier typeface.</span></div></a></li>
+    <li><a href="f-living-tiles.html"><img src="shots/f-living-tiles-desktop.png" alt="Direction F preview: a headline beside colourful tiles, one for each platform, each with a small animation"><div><b>F. Living tiles</b><span>The hero is made of what AIAIC builds. Each platform owns a colour and a small live motion. Signal violet, leaf, sky and sun.</span></div></a></li>
   </ul>
+
+  <section class="old">
+    <h2>Round 1 (29 November 2026), set aside</h2>
+    <p class="sub">Kept as a record. The client found these not upbeat or frontier enough for a centre on AI and emerging technologies (Q21).</p>
+    <ul class="dirs">
+      <li><a href="a-fields.html"><img src="shots/a-fields-desktop.png" alt="Direction A preview: a narrow headline beside a mosaic of green field plots"><div><b>A. Fields</b><span>Farm plots coloured by crop health.</span></div></a></li>
+      <li><a href="b-two-scripts.html"><img src="shots/b-two-scripts-desktop.png" alt="Direction B preview: an indigo page with English and Marathi headlines"><div><b>B. Two scripts</b><span>Indigo and haldi, both scripts at equal weight.</span></div></a></li>
+      <li><a href="c-ghats.html"><img src="shots/c-ghats-desktop.png" alt="Direction C preview: a dark teal page with a serif headline over contour lines"><div><b>C. Ghats</b><span>Sahyadri contours and monsoon teal.</span></div></a></li>
+    </ul>
+  </section>
   <p class="other">The approved low-fidelity prototype is on its own link: <a href="https://rads162.github.io/aiaic-prototype/">rads162.github.io/aiaic-prototype</a>.</p>
 </main>
 </body>

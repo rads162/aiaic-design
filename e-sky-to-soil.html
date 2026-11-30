@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Direction E · Sky to soil · AIAIC concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..700&family=Anek+Devanagari:wdth,wght@75..125,300..700&family=Anek+Latin:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
+<style>
+/* Direction E, "Sky to soil": satellites and AI reading the land, field by field. Bright monsoon-morning colours, a wide frontier typeface. */
+:root{
+  --ink:#101A2E; --ink-2:#47546B; --paper:#FFFFFF; --wash:#EAF5FF; --line:#D9E3EF;
+  --blue:#0A6CFF; --blue-hi:#5AA9FF; --dawn:#FF7A2F; --leaf:#16A866; --sun:#FFD23F; --violet:#8C6BFF;
+  --display:"Unbounded","Anek Devanagari",system-ui,sans-serif; --body:"Anek Latin","Anek Devanagari",system-ui,sans-serif;
+  --s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:80px;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:400 17.5px/1.6 var(--body)}
+a{color:inherit} :focus-visible{outline:3px solid var(--dawn);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.marker{background:var(--dawn);color:var(--ink);font-size:13px;padding:5px 16px;text-align:center;font-weight:600}
+.gov{font-size:13px;color:var(--ink-2);background:var(--wash)}
+.gov .wrap{display:flex;align-items:center;gap:10px;height:34px}
+.gov i{width:18px;height:22px;border:1px dashed var(--ink-2);border-radius:3px}
+.gov span{margin-right:auto}
+.bar{display:flex;align-items:center;gap:var(--s5);height:78px}
+.lock{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo-ph{width:44px;height:44px;border-radius:50%;border:1.5px dashed var(--blue);display:grid;place-items:center;font-size:9px;line-height:1.1;text-align:center;color:var(--blue)}
+.lock b{display:block;font-family:var(--display);font-size:20px;font-weight:650;line-height:1}
+.lock small{display:block;font-size:13px;color:var(--ink-2);line-height:1.3;margin-top:4px;white-space:nowrap}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:16px;font-weight:500}
+nav a{text-decoration:none} nav a:hover{color:var(--blue)}
+.util{display:flex;gap:var(--s2)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:1.5px solid var(--ink);background:none;font:inherit;font-size:15.5px;font-weight:600;text-decoration:none}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 18px -6px rgba(10,108,255,.6)}
+.btn.soft{border-color:var(--line)}
+.menu{display:none}
+.dig{font-size:12.5px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dig ul{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s3);list-style:none;margin:0 auto;padding:10px 32px;max-width:1440px}
+.dig li{display:flex;gap:var(--s2);align-items:center;line-height:1.25}
+.dig i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--wash);border:1px dashed #8FA7C6}
+.dig b{display:block;font-weight:600}.dig span{color:var(--ink-2)}
+.hero{background:linear-gradient(180deg,#DDEEFF 0%,#F4F9FF 46%,#FFFFFF 100%);overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s7);align-items:center;padding:var(--s8) 32px}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(34px,3.9vw,58px);line-height:1.08;letter-spacing:-.02em;margin:0}
+.hero .mr{font-family:var(--body);font-variation-settings:"wdth" 115;font-weight:650;font-size:clamp(22px,2vw,29px);line-height:1.4;color:var(--blue);margin:var(--s5) 0 0}
+.hero .lead{font-size:19px;color:var(--ink-2);max-width:46ch;margin:var(--s5) 0 var(--s6)}
+.cta{display:flex;gap:var(--s3);flex-wrap:wrap}
+.govline{margin:var(--s6) 0 0;font-size:14px;color:var(--ink-2);max-width:58ch;padding-left:14px;border-left:3px solid var(--dawn)}
+.scene{position:relative;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(16,26,46,.35),0 0 0 1px rgba(16,26,46,.06);aspect-ratio:1/1.02}
+.scene canvas{display:block;width:100%;height:100%}
+.legend{position:absolute;left:16px;bottom:16px;right:16px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:rgba(255,255,255,.92);border-radius:14px;padding:10px 12px;font-size:12.5px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend .note{flex-basis:100%;color:var(--ink-2)}
+.legend button{margin-left:auto;font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.layers{padding:var(--s8) 0}
+.layers h2{font-family:var(--display);font-weight:600;font-size:38px;letter-spacing:-.02em;line-height:1.15;margin:0}
+.layers .sub{color:var(--ink-2);margin:var(--s3) 0 var(--s7);max-width:62ch}
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.layer{padding:var(--s6) var(--s5);text-decoration:none;display:flex;flex-direction:column;gap:var(--s3);min-height:290px;position:relative;background:#fff}
+.layer + .layer{border-left:1px solid var(--line)}
+.layer .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
+.layer h3{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.3;margin:0}
+.layer p{margin:0;color:var(--ink-2);font-size:16px}
+.layer .more{margin-top:auto;font-weight:650;color:var(--blue)}
+.layer:hover{background:var(--wash)}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:650;padding:4px 10px 4px 6px;border-radius:999px;width:fit-content}
+.st svg{width:16px;height:16px}
+.op{background:#E3F7EC;color:#0B6B3F}.ui{background:#FFF1DE;color:#8A4A00}
+.spec{background:var(--wash);padding:var(--s8) 0}
+.spec h2{font-family:var(--display);font-weight:600;font-size:26px;margin:0 0 var(--s5)}
+.spec-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:var(--s7)}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.sw div{border-radius:14px;padding:var(--s3);height:92px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12.5px;line-height:1.3}
+.type .d{font-family:var(--display);font-size:44px;font-weight:600;line-height:1.05;letter-spacing:-.02em}
+.type .dm{font-family:var(--body);font-variation-settings:"wdth" 115;font-size:40px;font-weight:650;line-height:1.35;margin-top:6px}
+.type p{margin:var(--s3) 0 0;font-size:16px;max-width:42ch}
+.note2{font-size:13.5px;color:var(--ink-2)}
+@media (max-width:980px){
+  nav,.util .hide{display:none} .menu{display:inline-flex}
+  .dig ul{display:flex;overflow-x:auto;padding:10px 20px}.dig li{flex:0 0 190px}
+  .hero .grid{grid-template-columns:1fr;padding:var(--s6) 20px var(--s7);gap:var(--s6)}
+  .stack{grid-template-columns:1fr 1fr}.layer:nth-child(3){border-left:0}.layer:nth-child(n+3){border-top:1px solid var(--line)}
+  .spec-grid{grid-template-columns:1fr}
+  .wrap{padding:0 20px}
+}
+@media (max-width:600px){.stack{grid-template-columns:1fr}.layer + .layer{border-left:0;border-top:1px solid var(--line)}.lock small{display:none}.scene{aspect-ratio:1/1.1}}
+</style>
+</head>
+<body>
+<div class="marker">Design prototype, round 2 · Direction E "Sky to soil" · not the official website</div>
+<div class="gov"><div class="wrap"><i aria-hidden="true"></i><span>Government of Maharashtra · Department of Agriculture</span><a href="#" lang="mr">मराठी</a></div></div>
+<header>
+  <div class="wrap bar">
+    <a class="lock" href="#"><span class="logo-ph">Logo<br>CR-08</span><span><b>AIAIC</b><small>Artificial Intelligence &amp; AgriTech Innovation Centre</small></span></a>
+    <nav aria-label="Main"><ul><li><a href="#">About</a></li><li><a href="#">Policy</a></li><li><a href="#">Innovation</a></li><li><a href="#">Platforms</a></li><li><a href="#">Ecosystem</a></li><li><a href="#">AI4Agri</a></li><li><a href="#">Resources</a></li></ul></nav>
+    <div class="util"><a class="btn soft hide" href="#">Search</a><a class="btn go hide" href="#">Opportunities</a><a class="btn menu" href="#">Menu</a></div>
+  </div>
+</header>
+<div class="dig"><ul aria-label="Hon'ble dignitaries"><li><i></i><span><b>Shri. Jishnu Dev Varma</b><span>Hon'ble Governor</span></span></li><li><i></i><span><b>Shri. Devendra Fadnavis</b><span>Hon'ble Chief Minister</span></span></li><li><i></i><span><b>Shri. Eknath Shinde</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Smt. Sunetra Ajitdada Pawar</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Shri. Dattatray Bharane</b><span>Hon'ble Minister, Agriculture</span></span></li><li><i></i><span><b>Shri. Bharatsheth Gogawale</b><span>Hon'ble Minister (EGS, Horticulture)</span></span></li><li><i></i><span><b>Adv. Ashish Jaiswal</b><span>Hon'ble MoS, Agriculture</span></span></li></ul></div>
+
+<main>
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <h1>Transforming Maharashtra’s agriculture with AI and emerging technologies.</h1>
+      <p class="mr" lang="mr">एआय व उदयोन्मुख तंत्रज्ञानाद्वारे महाराष्ट्राच्या शेतीचे परिवर्तन.</p>
+      <p class="lead">The Department of Agriculture’s dedicated centre for bringing AI and emerging technologies to the whole agricultural value chain, from field to market.</p>
+      <div class="cta"><a class="btn go" href="#">Explore opportunities</a><a class="btn" href="#">What AIAIC does</a></div>
+      <p class="govline">Proposals are assessed by AIAIC, evaluated by the State-Level Technical Committee (SLTC) and sanctioned by the State-Level Steering Committee (SLSC).</p>
+    </div>
+    <figure class="scene" style="margin:0">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <figcaption class="legend">
+        <span><i style="background:#16A866"></i>Sugarcane</span><span><i style="background:#FFD23F"></i>Soybean</span><span><i style="background:#8C6BFF"></i>Cotton</span><span><i style="background:#FF7A2F"></i>Onion</span><span><i style="background:#C9D4E2"></i>Fallow</span>
+        <button type="button" id="pause" aria-pressed="false">Pause</button>
+        <span class="note">Illustration of satellite crop mapping, not real data. The Remote Sensing engine is under implementation.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="layers"><div class="wrap">
+  <h2>What’s live, and what’s coming</h2>
+  <p class="sub">Four shared platforms under the MahaAgri-AI Policy, from data to advice to sensing to traceability. Each shows its real status.</p>
+  <div class="stack">
+    <a class="layer" href="#"><span class="ico" style="background:#E3EEFF"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#0A6CFF" stroke-width="2"><ellipse cx="13" cy="6" rx="9" ry="3"/><path d="M4 6v14c0 1.7 4 3 9 3s9-1.3 9-3V6M4 13c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span><span class="st op"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#0B6B3F"/><path d="M4.5 8.3l2.3 2.3 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.8"/></svg>Operational</span><h3>MahaAgX</h3><p>Agriculture Data Exchange and Sandbox (ADeX under the MahaAgri-AI Policy)</p><span class="more">About MahaAgX</span></a>
+    <a class="layer" href="#"><span class="ico" style="background:#E3F7EC"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#16A866" stroke-width="2"><path d="M4 6h18v11H11l-5 4v-4H4z"/><path d="M9 11h8M9 14h5"/></svg></span><span class="st op"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#0B6B3F"/><path d="M4.5 8.3l2.3 2.3 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.8"/></svg>Operational</span><h3>MahaVISTAAR</h3><p>AI-powered farmer advisory</p><span class="more">About MahaVISTAAR</span></a>
+    <a class="layer" href="#"><span class="ico" style="background:#FFF1DE"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#C25A00" stroke-width="2"><path d="M8 4l4 4-4 4-4-4zM14 14l4 4M17 9a8 8 0 0 1 0 8M20.5 6.5a12 12 0 0 1 0 13"/></svg></span><span class="st ui"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#8A4A00" stroke-width="1.7"/><path d="M8 1.7a6.3 6.3 0 0 1 0 12.6z" fill="#8A4A00"/></svg>Under implementation</span><h3>Remote Sensing &amp; Geospatial Intelligence Engine</h3><p>Shared geospatial intelligence for departments</p><span class="more">About the engine</span></a>
+    <a class="layer" href="#"><span class="ico" style="background:#F0EBFF"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#6B4BE0" stroke-width="2"><circle cx="5" cy="13" r="2.5"/><circle cx="13" cy="13" r="2.5"/><circle cx="21" cy="13" r="2.5"/><path d="M7.5 13h3M15.5 13h3"/></svg></span><span class="st ui"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#8A4A00" stroke-width="1.7"/><path d="M8 1.7a6.3 6.3 0 0 1 0 12.6z" fill="#8A4A00"/></svg>Under implementation</span><h3>Agri-Food Traceability &amp; Quality Certification Platform</h3><p>Farm-to-fork traceability</p><span class="more">About the platform</span></a>
+  </div>
+</div></section>
+
+<section class="spec"><div class="wrap">
+  <h2>Direction E: foundations</h2>
+  <div class="spec-grid">
+    <div><div class="sw">
+      <div style="background:var(--blue);color:#fff">Monsoon blue #0A6CFF<br>actions, sky</div>
+      <div style="background:var(--dawn);color:#fff">Dawn #FF7A2F<br>energy, highlights</div>
+      <div style="background:var(--leaf);color:#fff">Leaf #16A866<br>growth</div>
+      <div style="background:var(--sun)">Sun #FFD23F<br>data colour</div>
+      <div style="background:var(--violet);color:#fff">Violet #8C6BFF<br>data colour</div>
+      <div style="background:var(--ink);color:#fff">Ink #101A2E<br>text</div>
+    </div><p class="note2" style="margin-top:16px">A bright morning sky above, the colours of a crop map below. Dawn orange and sun yellow are for highlights and data, not for text.</p></div>
+    <div class="type"><div class="d">Unbounded</div><div class="dm" lang="mr">अनेक देवनागरी</div><p>Unbounded is wide and geometric: it reads as frontier technology. Anek, designed in India, sets the body text and Marathi, widened to sit next to Unbounded.</p></div>
+    <div><p class="note2"><b>Motion.</b> A satellite crosses the sky. As it passes, AI colours each field by crop, then the map rests and fades back for the next pass. It can be paused, stops off-screen, and is still with reduced motion. It is labelled as an illustration, because the Remote Sensing engine is under implementation.</p></div>
+  </div>
+</div></section>
+</main>
+<script>
+(function(){
+  const cv=document.getElementById('sky'), ctx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CLS=['#16A866','#FFD23F','#8C6BFF','#FF7A2F','#C9D4E2'];
+  let W,H,dpr,plots=[],t0=performance.now(),running=!reduce,visible=true,raf,frozen=0;
+  let seed=5; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  function build(){
+    seed=5; plots=[]; const top=H*0.34, C=8, R=8, cw=W/C, rh=(H-top)/R; const P=[];
+    for(let r=0;r<=R;r++){P[r]=[];for(let c=0;c<=C;c++){const e=r===0||c===0||r===R||c===C;P[r][c]=[c*cw+(e?0:(rnd()-.5)*cw*.5),top+r*rh+(e?0:(rnd()-.5)*rh*.45)]}}
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){const q=[P[r][c],P[r][c+1],P[r+1][c+1],P[r+1][c]]; const cx=(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4; const k=rnd(); plots.push({q,cx,col:CLS[k<.32?0:k<.55?1:k<.72?2:k<.84?3:4]});}
+  }
+  function resize(){dpr=Math.min(2,devicePixelRatio||1); const r=cv.getBoundingClientRect(); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); build(); draw(reduce?0.62:phase());}
+  const PERIOD=9000; function phase(){return ((performance.now()-t0)%PERIOD)/PERIOD;}
+  function draw(ph){
+    // sky
+    const g=ctx.createLinearGradient(0,0,0,H*0.36); g.addColorStop(0,'#BFDDFF'); g.addColorStop(1,'#F2F8FF'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    // orbit arc
+    ctx.strokeStyle='rgba(10,108,255,.25)'; ctx.setLineDash([4,6]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.ellipse(W/2,H*0.36,W*0.62,H*0.27,0,Math.PI,2*Math.PI); ctx.stroke(); ctx.setLineDash([]);
+    const pass=Math.min(1,ph/0.7); const sx=-W*0.12+pass*W*1.24; const ang=Math.PI+pass*Math.PI; const sy=H*0.36+Math.sin(ang)*H*0.27; const satX=W/2+Math.cos(ang)*W*0.62;
+    const fade=ph>0.82?(1-(ph-0.82)/0.18):1;
+    // fields
+    ctx.lineJoin='round';
+    for(const p of plots){ctx.beginPath(); p.q.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1])); ctx.closePath();
+      ctx.fillStyle='#E4EBF3'; ctx.fill();
+      if(p.cx<satX){ ctx.globalAlpha=Math.min(1,(satX-p.cx)/60)*fade; ctx.fillStyle=p.col; ctx.fill(); ctx.globalAlpha=1; }
+      ctx.strokeStyle='#fff'; ctx.lineWidth=3; ctx.stroke();}
+    // beam + satellite while passing
+    if(ph<0.72){
+      const bg=ctx.createLinearGradient(0,sy,0,H); bg.addColorStop(0,'rgba(90,169,255,.35)'); bg.addColorStop(1,'rgba(90,169,255,.05)');
+      ctx.fillStyle=bg; ctx.beginPath(); ctx.moveTo(satX,sy); ctx.lineTo(satX+46,H); ctx.lineTo(satX-46,H); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(satX,H*0.34); ctx.lineTo(satX,H); ctx.stroke();
+      ctx.save(); ctx.translate(satX,sy); ctx.rotate(ang+Math.PI/2);
+      ctx.fillStyle='#0A6CFF'; ctx.fillRect(-22,-5,14,10); ctx.fillRect(8,-5,14,10); ctx.fillStyle='#101A2E'; ctx.fillRect(-7,-8,14,16); ctx.fillStyle='#FF7A2F'; ctx.beginPath(); ctx.arc(0,9,3,0,7); ctx.fill(); ctx.restore();
+    }
+  }
+  function tick(){ if(!running||!visible) return; draw(phase()); raf=requestAnimationFrame(tick); }
+  const btn=document.getElementById('pause');
+  function setRun(v){running=v; btn.textContent=v?'Pause':'Play'; btn.setAttribute('aria-pressed',String(!v)); cancelAnimationFrame(raf); if(v){t0=performance.now()-frozen*PERIOD; tick();} else frozen=phase();}
+  btn.addEventListener('click',()=>setRun(!running)); if(reduce) btn.textContent='Play';
+  new IntersectionObserver(e=>{visible=e[0].isIntersecting; if(visible&&running){cancelAnimationFrame(raf); tick();}}).observe(cv);
+  addEventListener('resize',resize); resize(); if(running) tick();
+})();
+</script>
+</body>
+</html>
