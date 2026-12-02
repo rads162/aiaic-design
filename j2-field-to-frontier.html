@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Concept J v2 · Field to frontier · AIAIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept J v2 (2 December 2026): J after the design critique (P2-02b). Changes: "What AIAIC does" section; hero images tied to AIAIC platforms with status; phone first screen; audience routes and "who it is for"; type scale tidied.
+   Concept J, "Field to frontier": real Maharashtra farming (openly licensed photographs, credited) with AIAIC's technology shown in use.
+   People first, product second, decoration never. Tokens are written up in docs/phase-2/DESIGN.md. */
+:root{
+  --paper:#FFFFFF; --mist:#F4F6F8; --ink:#0F1B2D; --ink-2:#4B5869; --line:#E1E6EC;
+  --green:#0B7A4B; --green-50:#E7F4EC; --sun:#FFC531; --blue:#2C5FE0; --amber:#7A5200; --amber-50:#FFF3D3;
+  --font:"Geist","Noto Sans Devanagari",system-ui,sans-serif;
+  --t1:13px;--t2:15px;--t3:17px;--t4:20px;--t5:26px;--t6:34px;--t7:46px;--t8:clamp(40px,4.4vw,60px);
+  --s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;--s9:104px;
+  --r-s:10px;--r-m:16px;--r-l:28px; --shadow:0 24px 48px -24px rgba(15,27,45,.35);
+}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t3)/1.6 var(--font)}
+:lang(mr){font-family:"Noto Sans Devanagari",sans-serif;line-height:1.75}
+a{color:inherit;text-underline-offset:3px} :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+h2{font-size:var(--t6);font-weight:650;letter-spacing:-.025em;line-height:1.15;margin:0}
+.sub{color:var(--ink-2);margin:var(--s3) 0 0;max-width:62ch}
+section{padding:var(--s9) 0}
+.credit{font-size:var(--t1);color:var(--ink-2)}
+.credit a{color:inherit}
+
+.marker{background:var(--ink);color:#fff;font-size:var(--t1);padding:5px 16px;text-align:center}
+.gov{background:var(--mist);font-size:var(--t1);color:var(--ink-2)}.gov .wrap{display:flex;align-items:center;gap:10px;min-height:36px}.gov i{width:16px;height:20px;border:1px dashed var(--ink-2);border-radius:3px}.gov p{margin:0 auto 0 0}.gov a{font-weight:600;color:var(--ink)}
+.bar{display:flex;align-items:center;gap:var(--s5);min-height:76px}
+.lock{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo{width:42px;height:42px;border-radius:12px;border:1.5px dashed var(--green);display:grid;place-items:center;font-size:var(--t1);line-height:1.1;text-align:center;color:var(--green)}
+.lock b{display:block;font-size:var(--t4);font-weight:700;letter-spacing:-.015em;line-height:1}
+.lock small{display:block;font-size:var(--t1);color:var(--ink-2);line-height:1.3;max-width:220px;margin-top:2px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:var(--t2);font-weight:500}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font:inherit;font-size:var(--t2);font-weight:600;text-decoration:none;color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--mist)}
+.btn.go{background:var(--green);border-color:var(--green);color:#fff}.btn.go:hover{background:#08633C}
+.menu{display:none}
+.btn.lang{font-family:"Noto Sans Devanagari",sans-serif;font-weight:600;padding:0 18px;border-color:var(--line)}
+.dig{border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t1)}
+.dig ul{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;list-style:none;margin:0 auto;padding:10px 32px;max-width:1440px}
+.dig li{display:flex;gap:8px;align-items:center;line-height:1.3}.dig i{flex:none;width:34px;height:34px;border-radius:50%;border:1px dashed #A3AFBD;background:var(--mist)}.dig b{display:block;font-weight:600}.dig span span{color:var(--ink-2)}
+
+/* Hero: a real farmer, and the technology that reaches him */
+.hero{padding:var(--s7) 0 var(--s8)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s7);align-items:center}
+.hero .wrap>*{min-width:0}
+.hero h1{font-size:var(--t8);font-weight:650;letter-spacing:-.035em;line-height:1.03;margin:0}
+.hero .mr{font-size:clamp(20px,1.8vw,25px);font-weight:600;color:var(--green);margin:var(--s4) 0 0}
+.hero .lead{font-size:var(--t4);color:var(--ink-2);margin:var(--s4) 0 var(--s6)}
+.cta{display:flex;gap:var(--s3);flex-wrap:wrap}
+.govline{display:flex;gap:10px;margin:var(--s6) 0 0;font-size:var(--t2);color:var(--ink-2)}
+.scene{position:relative}
+.tiles{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:250px 250px;gap:10px}
+.tile{position:relative;margin:0;border-radius:22px;overflow:hidden;background:var(--mist)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile.farmer{grid-row:1 / span 2}
+.tile.aerial img{filter:saturate(.62) brightness(1.04)}
+.tile.data-tile{grid-column:2;background:#10294F}
+.tile.data-tile .data{height:100%;padding:56px 18px 34px;grid-template-columns:repeat(12,1fr);gap:5px}
+.pc{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 7px;font-size:var(--t1);color:#fff;text-align:right;background:linear-gradient(0deg,rgba(10,22,40,.82),rgba(10,22,40,0))}
+.tile.farmer .pc{display:none}
+.tile.farmer img{object-position:28% 35%}
+.tile.drip{grid-column:1 / span 2}
+.tile.drip img{object-position:50% 62%}
+.tag{position:absolute;left:10px;top:10px;right:10px;width:fit-content;max-width:calc(100% - 20px);display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:rgba(255,255,255,.95);color:var(--ink);font-size:var(--t1);font-weight:600;line-height:1.35;border-radius:14px;padding:5px 10px 5px 8px;box-shadow:0 2px 8px rgba(15,27,45,.15)}
+.tag .s{font-weight:600;font-size:var(--t1);border-radius:999px;padding:0 8px}
+.tag .s.op{background:var(--green-50);color:var(--green)}.tag .s.ui{background:var(--amber-50);color:var(--amber)}
+.tag i{font-style:normal;font-weight:500;color:var(--ink-2)}
+.tag svg{flex:none}
+.ai{position:absolute;inset:0;pointer-events:none}
+.ai .scan{position:absolute;left:0;right:0;height:38%;top:-38%;background:linear-gradient(180deg,rgba(70,224,160,0) 0%,rgba(70,224,160,.28) 85%,rgba(170,255,215,.9) 100%);animation:scan 4.5s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes scan{0%{top:-38%}70%,100%{top:100%}}
+.scene.paused .scan,.scene.paused .a i{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ai .scan{animation:none;top:30%}}
+.scene-foot{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-top:var(--s2)}
+.scene-foot button{flex:none;font:inherit;font-size:var(--t1);min-height:32px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+.chat{position:absolute;left:12px;right:12px;bottom:12px;width:auto;max-width:250px;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:14px;font-size:var(--t2)}
+.chat .ch{display:flex;align-items:center;gap:8px;padding:2px 4px 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.chat .ch b{font-size:var(--t2)}
+.chat .ch .on{margin-left:auto;font-size:var(--t1);font-weight:600;color:var(--green);background:var(--green-50);border-radius:999px;padding:2px 8px}
+.bubble{border-radius:16px;padding:9px 12px;max-width:85%;line-height:1.5}
+.q{background:var(--green);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.a{background:var(--mist);margin-top:8px;border-bottom-left-radius:4px;display:inline-flex;gap:5px;align-items:center}
+.a i{width:7px;height:7px;border-radius:50%;background:var(--ink-2);opacity:.3;animation:dot 1.2s infinite}
+.a i:nth-child(2){animation-delay:.2s}.a i:nth-child(3){animation-delay:.4s}
+@keyframes dot{40%{opacity:1;transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.a i{animation:none;opacity:.6}}
+.chat .note{display:block;margin-top:8px;font-size:var(--t1);color:var(--ink-2)}
+.chat{padding:12px;font-size:var(--t2)}.chat .ch{padding-bottom:8px;margin-bottom:8px}
+
+/* What AIAIC does: three roles, each with real examples and status */
+.does{padding:var(--s8) 0}
+.does-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6);align-items:end}
+.does-head .sub{margin:0}
+.roles{list-style:none;margin:var(--s7) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
+.role{border-top:3px solid var(--green);padding-top:var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
+.role .ico{width:48px;height:48px;border-radius:14px;background:var(--green-50);display:grid;place-items:center}
+.role h3{font-size:var(--t5);font-weight:650;letter-spacing:-.02em;line-height:1.2;margin:0}
+.role p{margin:0;color:var(--ink-2)}
+.ex{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ex li{padding:10px 0;border-bottom:1px solid var(--line);font-size:var(--t2);line-height:1.5}
+.ex a{font-weight:600;color:var(--ink)}
+.ex .st{margin-left:4px;vertical-align:1px}
+.role .who{font-size:var(--t2);margin-top:auto}
+
+/* Ask AIAIC: a working front door */
+.ask{background:var(--green-50);padding:var(--s7) 0}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s6);align-items:center}
+.ask h2{font-size:var(--t5)}
+.ask p{margin:6px 0 0;color:var(--ink-2);font-size:var(--t2)}
+.box{position:relative}
+.field{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #CFE3D7;border-radius:var(--r-m);padding:8px 8px 8px 18px}
+.field:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(11,122,75,.15)}
+.field input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:18px;padding:10px 0;background:none;color:var(--ink)}
+.field button{border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-weight:600;padding:0 18px;min-height:44px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s3);list-style:none;padding:0}
+.chips a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;background:#fff;text-decoration:none;font-weight:500;font-size:var(--t2)}
+.chips a:hover{text-decoration:underline}
+.from{margin:var(--s4) 0 0;font-size:var(--t2);font-weight:600;color:var(--ink)}
+.chips.aud{margin-top:var(--s2)}.chips.aud a{background:var(--ink);color:#fff}
+.chips b{font-size:var(--t1);color:var(--green);background:var(--green-50);border-radius:6px;padding:0 6px}
+.results{position:absolute;left:0;right:0;top:62px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);list-style:none;margin:0;padding:6px;z-index:5}
+.results li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:8px;cursor:pointer}
+.results li:hover,.results li[aria-selected="true"]{background:var(--mist)}
+.results small{color:var(--ink-2);font-size:13px}
+
+/* Platforms: real places, real status */
+.plats{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:var(--s5);margin-top:var(--s7)}
+.plat{display:flex;flex-direction:column;text-decoration:none;border-radius:var(--r-l);overflow:hidden;background:var(--mist)}
+.plat.big{grid-row:span 2}
+.plat figure{margin:0;position:relative}
+.plat .tag{top:12px;left:12px}
+.mini{position:absolute;right:16px;bottom:44px;width:240px;background:#fff;border-radius:18px;padding:12px;box-shadow:var(--shadow);font-size:var(--t2);color:var(--ink)}
+.mini b{display:block;font-size:var(--t1);color:var(--green);margin-bottom:6px}
+.mini span{display:block;background:var(--green);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 10px;line-height:1.5}
+.mini i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink-2);opacity:.45;margin:8px 3px 0 0}
+.plat img{width:100%;height:220px;object-fit:cover}
+.plat figure img[src*="Punjab"]{filter:saturate(.62) brightness(1.04)}
+.plat.big figure{flex:1;display:flex}.plat.big img{height:100%;min-height:460px;flex:1}
+.plat figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 7px;text-align:right;font-size:var(--t1);color:#fff;background:linear-gradient(0deg,rgba(10,22,40,.82),rgba(10,22,40,0))}
+.plat figcaption a{color:#fff}
+.plat .body{padding:var(--s5)}
+.plat h3{font-size:var(--t4);font-weight:650;letter-spacing:-.015em;margin:var(--s2) 0 4px;line-height:1.25}
+.plat p{margin:0;color:var(--ink-2);font-size:var(--t2)}
+.plat .for{margin-top:var(--s2);font-size:var(--t1);font-weight:600;color:var(--ink)}.plat.big .for{color:#fff}
+.plat .more{display:inline-block;margin-top:var(--s3);font-weight:600;font-size:var(--t2);color:var(--green)}
+.plat:hover h3{text-decoration:underline}
+.plat.big{background:var(--ink);color:#fff}.plat.big p{color:#C9D2DE}.plat.big .more{color:#7EE0B1}
+.plat.big .body{padding:var(--s6)}
+.data{height:220px;background:#10294F;display:grid;grid-template-columns:repeat(16,1fr);gap:5px;padding:22px}
+.data i{border-radius:3px;background:#2C5FE0;opacity:.35}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:var(--t1);font-weight:600;border-radius:999px;padding:2px 10px;width:fit-content}
+.st.op{background:var(--green-50);color:var(--green)}.st.ui{background:var(--amber-50);color:var(--amber)}
+
+/* Figures: one bright band */
+.figs{background:var(--sun);padding:var(--s8) 0}
+.figs ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5);list-style:none;margin:var(--s5) 0 0;padding:0}
+.figs b{display:block;font-size:var(--t7);font-weight:650;letter-spacing:-.03em;line-height:1}
+.figs span{display:block;margin-top:6px;font-size:var(--t2)}
+.figs small{display:block;margin-top:4px;font-size:var(--t1)}
+.figs h2{font-size:var(--t4);font-weight:600;letter-spacing:0}
+
+/* Take part + network */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6);margin-top:var(--s6)}
+.panel{border-radius:var(--r-l);background:var(--mist);padding:var(--s6)}
+.panel.open{background:#fff;border:2px solid var(--green)}
+.panel h3{font-size:var(--t5);font-weight:650;letter-spacing:-.02em;line-height:1.2;margin:var(--s3) 0 var(--s2)}
+.panel p,.panel li{color:var(--ink-2)}
+.panel ul{padding-left:1.1em;margin:0 0 var(--s4)}.panel li{margin-bottom:6px}.panel li a{color:var(--ink);font-weight:600}
+.themes{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.themes a{display:inline-flex;min-height:38px;align-items:center;padding:0 14px;border-radius:999px;background:#fff;text-decoration:none;font-size:var(--t2);font-weight:500}
+.net{position:relative;color:#fff;padding:0}
+.net{overflow:hidden}
+.net img{width:150%;max-width:none;margin-left:2%;height:560px;object-fit:cover;object-position:50% 62%}
+.net .over{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,40,.9) 0%,rgba(10,22,40,.62) 38%,rgba(10,22,40,0) 62%)}
+.net .wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;left:0;right:0}
+.net h2{color:#fff;max-width:16ch}
+.net .sub{color:#D6DEE8}
+.net ul{list-style:none;margin:var(--s5) 0 0;padding:0;max-width:460px}
+.net li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.net li a{font-weight:600;text-decoration:none;color:#fff}.net li span{color:#C9D2DE;font-size:var(--t2)}
+.net .credit{position:absolute;right:16px;bottom:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+.feed{list-style:none;margin:var(--s5) 0 0;padding:0;border-top:1px solid var(--line)}
+.feed li{display:grid;grid-template-columns:170px 110px minmax(0,1fr);gap:var(--s4);padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.feed time{font-size:var(--t2);color:var(--ink-2)}.feed .t{font-size:var(--t1);font-weight:600;color:var(--ink-2)}
+.feed a{font-weight:600;text-decoration:none}.feed a:hover{text-decoration:underline}
+.flag{font-size:var(--t1);font-weight:600;color:var(--amber);background:var(--amber-50);border-radius:6px;padding:1px 7px;margin-left:6px}
+
+footer{background:var(--ink);color:#D3DBE6;padding:var(--s8) 0 var(--s6);font-size:var(--t2)}
+.fcols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s5)}
+.fcols .ft{font-size:var(--t2);font-weight:600;color:#fff;margin:0 0 var(--s3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin-bottom:6px}.fcols a{text-decoration:none}.fcols a:hover{text-decoration:underline}
+.fbase{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid rgba(255,255,255,.15);font-size:var(--t1);color:#9FB0C6}
+.fbase a{color:#C9D2DE}
+
+@media (max-width:1080px){nav,.hide{display:none}.menu{display:inline-flex}}
+@media (max-width:900px){
+  .wrap{padding:0 20px} section{padding:var(--s8) 0}
+  .marker{font-size:var(--t1);padding:4px 12px}
+  .gov{display:none}
+  .bar{min-height:64px;gap:var(--s3)}
+  .btn.lang{min-height:44px;padding:0 14px}
+  .dig ul{padding:6px 20px}.dig li{flex:0 0 auto;gap:6px}.dig i{width:28px;height:28px}.dig span span{display:none}.dig b{white-space:nowrap}
+  .hero{padding:var(--s3) 0 var(--s7)}
+  .hero .wrap>div:first-child{display:flex;flex-direction:column}
+  .hero .mr{order:1}.hero .cta{order:2;margin-top:var(--s4)}.hero .lead{order:3;margin:var(--s5) 0 0}.hero .govline{order:4}
+  .hero h1{font-size:34px}
+  .hero .scene{order:-1}
+  .tiles{grid-template-columns:1fr;grid-template-rows:200px}.tile:not(.farmer){display:none}.tile.farmer{grid-row:auto;grid-column:auto}
+  .tile.farmer img{object-position:22% 30%}
+  .chat{left:auto;right:10px;bottom:10px;width:196px;max-width:none;padding:9px}.chat .note{display:none}.chat .bubble{font-size:var(--t1);padding:7px 10px;max-width:100%}.chat .a{display:none}.chat .ch{padding-bottom:6px;margin-bottom:6px}.chat .ch{flex-wrap:wrap;gap:4px 8px}.chat .ch b{font-size:var(--t1)}.chat .ch .on{font-size:var(--t1);margin-left:0}
+  .scene-foot button{display:none}
+  .scene-foot .credit{font-size:12px}.scene-foot .credit .long{display:none}
+  .hero .cta .btn{min-height:44px}
+  .hero .mr{font-size:19px;margin-top:var(--s3)}
+  .tile.farmer .tag{display:none}
+  .scene-foot{margin-top:6px}
+  .does-head,.roles{grid-template-columns:1fr}.roles{gap:var(--s6)}
+  .dig ul{display:flex;overflow-x:auto;padding:10px 20px;scroll-padding-left:20px}.dig li{flex:0 0 200px}
+  .hero .wrap,.ask .wrap,.duo{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
+  .field button{padding:0 14px}
+  .plats{grid-template-columns:1fr}.plat.big{grid-row:auto}.plat.big img{min-height:0;height:260px}
+  .figs ul{grid-template-columns:1fr 1fr}
+  .feed li{grid-template-columns:1fr;gap:2px}
+  .net img{height:640px;width:100%;margin-left:0}
+  .fcols{grid-template-columns:1fr 1fr}
+  .lock small{display:none}
+}
+</style>
+</head>
+<body>
+<div class="marker">Design prototype · Concept J v2 "Field to frontier" (after the design critique) · not the official website</div>
+<div class="gov"><div class="wrap"><i aria-hidden="true"></i><p>Department of Agriculture, Government of Maharashtra</p></div></div>
+<header><div class="wrap bar">
+  <a class="lock" href="#"><span class="logo">Logo</span><span><b>AIAIC</b><small>Artificial Intelligence &amp; AgriTech Innovation Centre</small></span></a>
+  <nav aria-label="Main"><ul><li><a href="#">About</a></li><li><a href="#">Policy</a></li><li><a href="#">Innovation</a></li><li><a href="#">Platforms</a></li><li><a href="#">Ecosystem</a></li><li><a href="#">AI4Agri</a></li><li><a href="#">Resources</a></li></ul></nav>
+  <a class="btn lang" href="#" lang="mr" hreflang="mr" aria-label="मराठी: हे पान मराठीत वाचा">मराठी</a><a class="btn hide" href="#ask">Search</a><a class="btn go hide" href="#take">Opportunities</a><button class="btn menu" type="button">Menu</button>
+</div></header>
+<div class="dig"><ul aria-label="Hon'ble dignitaries"><li><i></i><span><b>Shri. Jishnu Dev Varma</b><span>Hon'ble Governor</span></span></li><li><i></i><span><b>Shri. Devendra Fadnavis</b><span>Hon'ble Chief Minister</span></span></li><li><i></i><span><b>Shri. Eknath Shinde</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Smt. Sunetra Ajitdada Pawar</b><span>Hon'ble Deputy Chief Minister</span></span></li><li><i></i><span><b>Shri. Dattatray Bharane</b><span>Hon'ble Minister, Agriculture</span></span></li><li><i></i><span><b>Shri. Bharatsheth Gogawale</b><span>Hon'ble Minister (EGS, Horticulture)</span></span></li><li><i></i><span><b>Adv. Ashish Jaiswal</b><span>Hon'ble MoS, Agriculture</span></span></li></ul></div>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Transforming Maharashtra’s agriculture with AI and emerging technologies.</h1>
+    <p class="mr" lang="mr">एआय व उदयोन्मुख तंत्रज्ञानाद्वारे महाराष्ट्राच्या शेतीचे परिवर्तन.</p>
+    <p class="lead">The Department of Agriculture’s dedicated centre for bringing AI and emerging technologies to the whole agricultural value chain, from field to market.</p>
+    <div class="cta"><a class="btn go" href="#take">Explore opportunities</a><a class="btn" href="#does">What AIAIC does</a></div>
+    <p class="govline"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M10 1.5l7 3v5c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9v-5z" fill="none" stroke="#0B7A4B" stroke-width="1.7"/><path d="M6.5 10l2.4 2.4L13.6 7.7" fill="none" stroke="#0B7A4B" stroke-width="1.9"/></svg><span>Proposals are assessed by AIAIC, evaluated by the State-Level Technical Committee (SLTC) and sanctioned by the State-Level Steering Committee (SLSC).</span></p>
+  </div>
+  <div class="scene" id="scene">
+    <div class="tiles">
+      <figure class="tile farmer">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Farmer_sowing_rice_in_Western_Ghat_Maharashtra.jpg/1280px-Farmer_sowing_rice_in_Western_Ghat_Maharashtra.jpg" alt="A farmer in a white shirt and cap scatters seed over a prepared field in the Western Ghats of Maharashtra." width="1280" height="853" fetchpriority="high">
+        <div class="chat" aria-label="Illustration of an advisory conversation">
+          <div class="ch"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#0B7A4B"/><path d="M6 8h10v6H10l-3 2.5V14H6z" fill="none" stroke="#fff" stroke-width="1.5"/></svg><b>MahaVISTAAR</b><span class="on">Operational</span></div>
+          <div class="bubble q" lang="mr">भात पेरणीसाठी हा आठवडा योग्य आहे का?</div>
+          <div class="bubble a" aria-label="Reply being written"><i></i><i></i><i></i></div>
+          <span class="note">Illustration, not a real exchange.</span>
+        </div>
+      </figure>
+      <figure class="tile aerial">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Aerial_view_of_agricultural_fields_in_Punjab%2C_India.jpg/1280px-Aerial_view_of_agricultural_fields_in_Punjab%2C_India.jpg" alt="Farmland seen from directly above, with illustrative outlines drawn around individual fields." width="1280" height="720">
+        <svg class="ai" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><g fill="rgba(255,255,255,.10)" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"><path d="M18 22 L150 16 L156 92 L22 98 Z"/><path d="M166 18 L300 14 L304 84 L170 90 Z"/><path d="M24 110 L160 104 L164 186 L28 190 Z"/><path d="M176 100 L382 94 L386 180 L180 186 Z"/></g></svg>
+        <div class="ai"><div class="scan"></div></div>
+        <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.2" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Remote Sensing: satellite and drone data, read by AI <b class="s ui">Under implementation</b></span>
+        <figcaption class="pc">Photo: Bhullargraphic, CC BY-SA 4.0 · Punjab · outlines illustrative</figcaption>
+      </figure>
+      <figure class="tile data-tile">
+        <div class="data" aria-hidden="true"></div>
+        <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>MahaAgX: shared farm data <b class="s op">Operational</b></span>
+        <figcaption class="pc">Illustration of datasets, not real data</figcaption>
+      </figure>
+    </div>
+    <div class="scene-foot">
+      <p class="credit"><span class="long">Illustrations of AIAIC’s platforms over openly licensed photographs; not AIAIC projects. </span>Illustration. <a href="#credits">Photo credits</a></p>
+      <button type="button" id="pause" aria-pressed="false">Pause animation</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="does" id="does" aria-labelledby="does-h"><div class="wrap">
+  <div class="does-head"><h2 id="does-h">What AIAIC does</h2><p class="sub">Under the MahaAgri-AI Policy 2025–2029, AIAIC has three jobs. Each one is already under way.</p></div>
+  <ol class="roles">
+    <li class="role">
+      <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+      <h3>Builds shared digital foundations</h3>
+      <p>Trusted data, timely advice in local languages, and tools to test new ideas safely, for farmers, officials, researchers and innovators.</p>
+      <ul class="ex"><li><a href="#platforms">MahaAgX</a>, the agricultural data exchange and sandbox <span class="st op">● Operational</span></li><li><a href="#platforms">MahaVISTAAR</a>, AI advice for farmers in Marathi and English <span class="st op">● Operational</span></li></ul>
+      <p class="who">For startups, researchers, departments, farmers, FPOs and extension workers</p>
+    </li>
+    <li class="role">
+      <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.2" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span>
+      <h3>Applies AI to the department’s work</h3>
+      <p>AI and emerging technologies for the department’s e-governance and digital initiatives.</p>
+      <ul class="ex"><li><a href="#platforms">Remote Sensing engine</a>: satellite, drone and field data for scheme targeting and crop insurance (PMFBY) monitoring <span class="st ui">◐ Under implementation</span></li><li><a href="#platforms">Traceability platform</a>: produce tracked from farm to market <span class="st ui">◐ Under implementation</span></li></ul>
+      <p class="who">For Agriculture, Water Resources, Revenue and Disaster Management departments, and field officers</p>
+    </li>
+    <li class="role">
+      <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2" aria-hidden="true"><path d="M12 21V11M12 11c0-5 4-8 9-8 0 5-4 8-9 8zM12 15c0-4-3-7-8-7 0 4 3 7 8 7z"/></svg></span>
+      <h3>Supports research and innovation</h3>
+      <p>Technology that is responsible, inclusive and made for the state’s farmers.</p>
+      <ul class="ex"><li><a href="#net-h">4 AI innovation centres</a> at State Agricultural Universities <span class="st ui">◐ Under implementation</span></li><li><a href="#take">First Call for Proposals</a>: 17 problem statements; 3 proposals finalised</li></ul>
+      <p class="who">For startups, researchers and universities. Proposals are assessed by AIAIC, evaluated by the SLTC and sanctioned by the SLSC.</p>
+    </li>
+  </ol>
+</div></section>
+
+<section class="ask" id="ask" aria-labelledby="ask-h"><div class="wrap">
+  <div><h2 id="ask-h">What would you like to do?</h2><p>Search this website in English or Marathi. It is not an AI chatbot.</p></div>
+  <div>
+    <form class="box" role="search" id="askform" autocomplete="off">
+      <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search this website</label>
+      <div class="field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5869" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="res" aria-autocomplete="list" placeholder="For example: open calls, MahaAgX, problem statements"><button type="submit">Search</button></div>
+      <ul class="results" id="res" role="listbox" hidden></ul>
+    </form>
+    <p class="from" id="from-l">I am from</p>
+    <ul class="chips aud" aria-labelledby="from-l"><li><a href="#">A startup or company</a></li><li><a href="#">A university or research body</a></li><li><a href="#">A government department</a></li><li><a href="#">An investor or partner</a></li><li><a href="#" lang="mr">शेतकरी व FPO</a></li></ul>
+    <ul class="chips" aria-label="Common tasks"><li><a href="#take">See open opportunities <b>1 open</b></a></li><li><a href="#">Read the MahaAgri-AI Policy</a></li><li><a href="#">Problem statements</a></li><li><a href="#">Partner with AIAIC</a></li></ul>
+  </div>
+</div></section>
+
+<section id="platforms" aria-labelledby="pl-h"><div class="wrap">
+  <h2 id="pl-h">The four platforms, from field to market</h2>
+  <p class="sub">Four shared platforms under the MahaAgri-AI Policy. Each shows its real status. Photographs show farming in Maharashtra; they are not AIAIC projects.</p>
+  <div class="plats">
+    <a class="plat big" href="#">
+      <figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Farmer_In_The_Field%2C_Dahanu_-_panoramio.jpg/1280px-Farmer_In_The_Field%2C_Dahanu_-_panoramio.jpg" alt="A farmer guides two bullocks through a flooded paddy field in Dahanu, with green fields and palm trees beyond." loading="lazy" width="1280" height="960"><div class="mini" aria-hidden="true"><b>MahaVISTAAR</b><span lang="mr">पावसाचा अंदाज पाहून खत द्यावे का?</span><i></i><i></i><i></i></div><span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.2" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Illustration: AI advice reaches the field</span><figcaption>Dahanu. Photo: Raman Patel, CC BY 3.0</figcaption></figure>
+      <div class="body"><span class="st op">● Operational</span><h3>MahaVISTAAR</h3><p>AI-powered farmer advisory, in Marathi and English.</p><p class="for">For farmers, FPOs and extension workers</p><span class="more">About MahaVISTAAR</span></div>
+    </a>
+    <a class="plat" href="#">
+      <div class="data" aria-hidden="true"></div>
+      <div class="body"><span class="st op">● Operational</span><h3>MahaAgX</h3><p>Agriculture Data Exchange and Sandbox (ADeX under the MahaAgri-AI Policy).</p><p class="for">For startups, researchers, departments and data providers</p><span class="more">About MahaAgX</span></div>
+    </a>
+    <a class="plat" href="#">
+      <figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Aerial_view_of_agricultural_fields_in_Punjab%2C_India.jpg/1280px-Aerial_view_of_agricultural_fields_in_Punjab%2C_India.jpg" alt="Farmland seen from above, with illustrative outlines drawn around individual fields." loading="lazy" width="1280" height="720"><svg class="ai" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><g fill="rgba(255,255,255,.10)" stroke="#FFFFFF" stroke-width="2" vector-effect="non-scaling-stroke"><path d="M14 20 L190 14 L196 104 L18 110 Z"/><path d="M206 16 L384 10 L388 98 L210 104 Z"/><path d="M20 122 L200 116 L204 206 L24 210 Z"/></g></svg><span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.2" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Illustration: fields outlined by AI</span><figcaption>Punjab, from above. Photo: Bhullargraphic, CC BY-SA 4.0</figcaption></figure>
+      <div class="body"><span class="st ui">◐ Under implementation</span><h3>Remote Sensing &amp; Geospatial Intelligence Engine</h3><p>Shared geospatial intelligence for departments.</p><p class="for">For departments, field officers and researchers</p><span class="more">About the engine</span></div>
+    </a>
+    <a class="plat" href="#" style="grid-column:2 / span 2">
+      <figure><img src="https://upload.wikimedia.org/wikipedia/commons/1/15/Grapes._Nasik.jpg" alt="A bunch of dark grapes hanging from a vine in sunlight, in Nashik." loading="lazy" width="1920" height="1280" style="object-position:50% 30%"><span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>Illustration: each batch traced, farm to market</span><figcaption>Nashik. Photo: Savitr1915, CC BY-SA 4.0</figcaption></figure>
+      <div class="body"><span class="st ui">◐ Under implementation</span><h3>Agri-Food Traceability &amp; Quality Certification Platform</h3><p>Farm-to-fork traceability.</p><p class="for">For FPOs, exporters, packhouses, certification agencies and buyers</p><span class="more">About the platform</span></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="figs" aria-labelledby="fig-h"><div class="wrap">
+  <h2 id="fig-h">The MahaAgri-AI Policy at a glance</h2>
+  <ul>
+    <li><b>2025–29</b><span>policy period</span><small>Source: the Policy</small></li>
+    <li><b>8</b><span>policy priorities</span><small>Source: the Policy</small></li>
+    <li><b>4</b><span>AI innovation centres at State Agricultural Universities</span><small>Source: Policy, Priority 1</small></li>
+    <li><b>₹500 cr</b><span>initial allocation, proposed (not spend)</span><small>Source: Policy, Part E</small></li>
+  </ul>
+</div></section>
+
+<section id="take" aria-labelledby="take-h"><div class="wrap">
+  <h2 id="take-h">Take part</h2>
+  <div class="duo">
+    <div class="panel open"><span class="st op">● Open now</span><h3>AI3C contractual recruitment at Vasantrao Naik Marathwada Krishi Vidyapeeth, Parbhani</h3><p>Closes 16 November 2026. Apply on the university’s website.</p><a class="btn" href="#">Read the notice</a></div>
+    <div class="panel"><h3 style="margin-top:0">No Call for Proposals is open right now</h3><ul><li>The first Call for Proposals has closed, and 3 proposals have been finalised. <a href="#">See CfP 1 and its results</a></li><li>Read the 17 priority problem statements, so you are ready for the next call. <a href="#">Problem statements</a></li></ul><ul class="themes" aria-label="Problem statements by theme"><li><a href="#">Climate and crops</a></li><li><a href="#">Post-harvest</a></li><li><a href="#">Mechanization</a></li><li><a href="#">Adoption</a></li><li><a href="#">Soil and inputs</a></li></ul></div>
+  </div>
+</div></section>
+
+<section class="net" aria-labelledby="net-h">
+  <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Agriculture_drone_new_technology.jpg/1280px-Agriculture_drone_new_technology.jpg" alt="" loading="lazy" width="1280" height="854">
+  <div class="over"></div>
+  <div class="wrap">
+    <h2 id="net-h">Research that reaches the field</h2>
+    <p class="sub">AI Innovation &amp; Incubation Centres (AI3Cs) at Maharashtra’s four State Agricultural Universities.</p>
+    <ul><li><a href="#">AI3C, MPKV Rahuri</a><span>Recruiting core team</span></li><li><a href="#">AI3C, VNMKV Parbhani</a><span>Recruiting core team</span></li><li><a href="#">AI3C, PDKV Akola</a><span>Stage to be confirmed</span></li><li><a href="#">AI3C, Dr BSKKV Dapoli</a><span>Stage to be confirmed</span></li></ul>
+  </div>
+  <p class="credit">Drone spraying a plantation. Photo: <a href="https://commons.wikimedia.org/wiki/File:Agriculture_drone_new_technology.jpg">Shreesha Sharma</a>, CC BY-SA 4.0. Not an AIAIC project.</p>
+</section>
+
+<section aria-labelledby="latest-h"><div class="wrap">
+  <h2 id="latest-h">Latest</h2>
+  <ul class="feed">
+    <li><time>Open until 16 Nov 2026</time><span class="t">Notice</span><a href="#">AI3C contractual recruitment at VNMKV Parbhani</a></li>
+    <li><time>7 Nov 2026</time><span class="t">Progress</span><span>AI3Cs under implementation at all four State Agricultural Universities</span></li>
+    <li><time>6 Nov 2026</time><span class="t">News</span><a href="#">First Call for Proposals: three proposals finalised</a></li>
+    <li><time>6 Nov 2026</time><span class="t">Progress</span><span>MahaVISTAAR farmer advisory operational in Marathi and English</span></li>
+    <li><time>22–23 Feb 2026</time><span class="t">Event</span><span><a href="#">AI4Agri 2026</a><span class="flag">Awaiting verification</span></span></li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h2 class="sr">Site links</h2>
+  <div class="fcols">
+    <div><p class="ft">AIAIC</p><ul><li><a href="#">About AIAIC</a></li><li><a href="#">Governance</a></li><li><a href="#">Leadership and team</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div><p class="ft">Take part</p><ul><li><a href="#">Opportunities</a></li><li><a href="#">Problem statements</a></li><li><a href="#">Projects and pilots</a></li><li><a href="#">Partner with AIAIC</a></li></ul></div>
+    <div><p class="ft">Platforms</p><ul><li><a href="#">MahaAgX</a></li><li><a href="#">MahaVISTAAR</a></li><li><a href="#">Remote Sensing Engine</a></li><li><a href="#">Traceability Platform</a></li></ul></div>
+    <div><p class="ft">Resources</p><ul><li><a href="#">News</a></li><li><a href="#">Documents</a></li><li><a href="#">FAQs</a></li><li><a href="#">Glossary</a></li></ul></div>
+    <div><p class="ft">Help</p><ul><li><a href="#">Transparency and RTI</a></li><li><a href="#">Accessibility</a></li><li><a href="#">Privacy</a></li><li><a href="#">Sitemap</a></li></ul></div>
+  </div>
+  <p class="fbase">103, 10th Floor, Maker Tower F, Cuffe Parade, Colaba, Mumbai 400005. General contact awaiting CR-05.</p>
+  <p class="fbase" id="credits" style="margin-top:var(--s3);border:0;padding:0">Photo credits (Wikimedia Commons; not AIAIC projects; the final site will use AIAIC’s own photographs, CR-08): farmer sowing rice, Western Ghats, <a href="https://commons.wikimedia.org/wiki/File:Farmer_sowing_rice_in_Western_Ghat_Maharashtra.jpg">Phadke09</a>, CC BY-SA 4.0 · farmland from above, Punjab, <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_agricultural_fields_in_Punjab,_India.jpg">Bhullargraphic</a>, CC BY-SA 4.0 · paddy field, Dahanu, <a href="https://commons.wikimedia.org/wiki/File:Farmer_In_The_Field,_Dahanu_-_panoramio.jpg">Raman Patel</a>, CC BY 3.0 · grapes, Nashik, <a href="https://commons.wikimedia.org/wiki/File:Grapes._Nasik.jpg">Savitr1915</a>, CC BY-SA 4.0 · drone spraying, <a href="https://commons.wikimedia.org/wiki/File:Agriculture_drone_new_technology.jpg">Shreesha Sharma</a>, CC BY-SA 4.0. Outlines, data patterns and chat cards are illustrations, not real data.</p>
+</div></footer>
+
+<script>
+(function(){
+  const sc=document.getElementById('scene'),pb=document.getElementById('pause');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) pb.textContent='Play animation';
+  pb.addEventListener('click',()=>{const p=sc.classList.toggle('paused');pb.textContent=p?'Play animation':'Pause animation';pb.setAttribute('aria-pressed',String(p));});
+  document.querySelectorAll('.data').forEach((d,k)=>{const n=k?64:72;for(let i=0;i<n;i++){const s=document.createElement('i'); s.style.opacity=(0.2+((i*37+k)%11)/14).toFixed(2); if((i*7+k)%9===0) s.style.background='#46E0A0'; d.appendChild(s);}});
+  const IDX=[['Opportunities','Section'],['First Call for Proposals (CfP 1)','Opportunity, closed'],['Problem statements','17 statements'],['How proposals are evaluated','Page'],['MahaAgri-AI Policy 2025–2029','Policy'],['Policy priorities','8 priorities'],['Policy in action','Progress'],['MahaAgX','Platform, operational'],['MahaVISTAAR','Platform, operational'],['Remote Sensing & Geospatial Intelligence Engine','Platform, under implementation'],['Agri-Food Traceability & Quality Certification Platform','Platform, under implementation'],['AI3C, MPKV Rahuri','AI innovation centre'],['AI3C, VNMKV Parbhani','AI innovation centre'],['AI3C, PDKV Akola','AI innovation centre'],['AI3C, Dr BSKKV Dapoli','AI innovation centre'],['AI3C contractual recruitment, Parbhani','Notice, open'],['Partner with AIAIC','Page'],['Governance: SLSC and SLTC','Page'],['Leadership and team','Page'],['AI4Agri 2026','Event'],['News','Section'],['Documents and publications','Section'],['Contact','Page'],['शेतकरी व FPO साठी','मराठी'],['महाविस्तार','प्लॅटफॉर्म']];
+  const q=document.getElementById('q'),res=document.getElementById('res'),f=document.getElementById('askform');let items=[],sel=-1;
+  function render(v){const s=v.trim().toLowerCase();if(!s){res.hidden=true;q.setAttribute('aria-expanded','false');return;}
+    items=IDX.filter(([t,k])=>t.toLowerCase().includes(s)||k.toLowerCase().includes(s)).slice(0,7);
+    res.innerHTML=items.length?items.map(([t,k],i)=>`<li role="option" id="o${i}" aria-selected="false"><span>${t}</span><small>${k}</small></li>`).join(''):'<li role="option" aria-disabled="true"><span>No pages match. Try “policy”, “MahaAgX” or “opportunities”.</span></li>';
+    res.hidden=false;q.setAttribute('aria-expanded','true');sel=-1;}
+  q.addEventListener('input',()=>render(q.value));
+  q.addEventListener('keydown',e=>{const n=items.length;if(res.hidden||!n)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+n)%n;[...res.children].forEach((li,i)=>li.setAttribute('aria-selected',String(i===sel)));q.setAttribute('aria-activedescendant','o'+sel);}if(e.key==='Escape'){res.hidden=true;q.setAttribute('aria-expanded','false');}});
+  res.addEventListener('mousedown',e=>{const li=e.target.closest('li');if(li&&items.length){q.value=li.querySelector('span').textContent;res.hidden=true;}});
+  f.addEventListener('submit',e=>{e.preventDefault();render(q.value);});
+  document.addEventListener('click',e=>{if(!f.contains(e.target))res.hidden=true;});
+})();
+</script>
+</body>
+</html>
